@@ -3,23 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Casa & Stile - Oggettistica per la Casa</title>
+    <title>Casa & Stile — Collezione Esclusiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header>
+    <header class="hero">
+        <span class="sottotitolo-oro">OGGETTISTICA PER LA CASA & DETTAGLI</span>
         <h1>Casa & Stile</h1>
-        <p>Oggettistica per la casa e idee regalo</p>
-        <button id="apri-carrello" class="btn-carrello" onclick="toggleCarrello()">
+        <p class="descrizione-hero">Oggetti selezionati con cura, linee essenziali e atmosfera d'autore per ogni spazio.</p>
+        <button id="apri-carrello" class="btn-oro-pieno" onclick="toggleCarrello()">
             Carrello (<span id="conteggio-carrello">0</span>)
         </button>
     </header>
 
     <aside id="pannello-carrello" class="carrello nascosto">
         <div class="carrello-header">
-            <h2>Il tuo carrello</h2>
-            <button class="btn-chiudi" onclick="toggleCarrello()">✕</button>
+            <h2>Il Tuo Carrello</h2>
+            <button class="btn-chiudi" onclick="toggleCarrello()" aria-label="Chiudi carrello">✕</button>
         </div>
 
         <div id="elementi-carrello"></div>
@@ -29,11 +33,11 @@
             <input type="text" id="nome-cliente" placeholder="Es. Giulia Rossi">
 
             <label for="consegna-cliente">Ritiro in negozio o indirizzo di spedizione *</label>
-            <input type="text" id="consegna-cliente" placeholder="Es. Ritiro in negozio oppure Via Roma 10, Milano">
+            <input type="text" id="consegna-cliente" placeholder="Es. Ritiro in negozio oppure Via Roma 10, Napoli">
         </div>
 
         <p class="totale-carrello">Totale: <strong id="totale-carrello">€ 0,00</strong></p>
-        <button class="btn-checkout" onclick="inviaOrdineWhatsApp()">Invia ordine su WhatsApp</button>
+        <button class="btn-whatsapp" onclick="inviaOrdineWhatsApp()">Invia Ordine su WhatsApp</button>
     </aside>
 
     <nav class="filtri">
@@ -46,7 +50,8 @@
     <main id="catalogo-prodotti" class="griglia-prodotti"></main>
 
     <footer>
-        <p>Casa & Stile - Info e ordini su WhatsApp</p>
+        <p class="footer-brand">Casa & Stile</p>
+        <p>Ordini diretti e assistenza dedicata su WhatsApp</p>
     </footer>
 
     <script src="js/prodotti.js"></script>
