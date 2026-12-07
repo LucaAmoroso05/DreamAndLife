@@ -1,12 +1,13 @@
 :root {
-    --nero-sfondo: #0b0b0c;
-    --nero-card: #141417;
-    --nero-pannello: #18181c;
-    --oro: #d4af37;
-    --oro-chiaro: #f0d77f;
-    --oro-bordo: rgba(212, 175, 55, 0.35);
-    --testo-chiaro: #f5f3ee;
-    --testo-morbido: #b8b2a6;
+    --nero-sfondo: #09090b;
+    --nero-card: #121215;
+    --nero-pannello: #16161a;
+    --oro: #c99e2e;
+    --oro-chiaro: #e6c567;
+    --oro-scuro: #8f6c14;
+    --oro-bordo: rgba(201, 158, 46, 0.32);
+    --testo-chiaro: #f4f1ea;
+    --testo-morbido: #aba598;
 }
 
 * {
@@ -25,20 +26,19 @@ body {
 h1, h2, h3, .footer-brand {
     font-family: 'Cormorant Garamond', Georgia, serif;
     color: var(--oro);
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
 }
 
-/* Header */
 .hero {
     text-align: center;
     padding: 3.5rem 1.25rem 2.8rem;
-    background: radial-gradient(circle at top, #1d1911 0%, var(--nero-sfondo) 72%);
+    background: radial-gradient(circle at top, #1f190c 0%, var(--nero-sfondo) 72%);
     border-bottom: 1px solid var(--oro-bordo);
 }
 
 .sottotitolo-oro {
     display: inline-block;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 3px;
     color: var(--oro-chiaro);
     margin-bottom: 0.75rem;
@@ -54,32 +54,25 @@ h1, h2, h3, .footer-brand {
 .descrizione-hero {
     max-width: 540px;
     margin: 0 auto 1.5rem;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 300;
     color: var(--testo-morbido);
 }
 
-/* Pulsanti Oro */
 .btn-oro-pieno {
-    background-color: var(--oro);
-    color: #0b0b0c;
+    background: linear-gradient(135deg, var(--oro-chiaro), var(--oro), var(--oro-scuro));
+    color: #09090b;
     border: 1px solid var(--oro);
     padding: 0.75rem 1.6rem;
     border-radius: 999px;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
     cursor: pointer;
-    transition: all 0.25s ease;
 }
 
-.btn-oro-pieno:hover {
-    background-color: var(--oro-chiaro);
-}
-
-/* Carrello */
 .nascosto {
     display: none !important;
 }
@@ -91,7 +84,7 @@ h1, h2, h3, .footer-brand {
     background-color: var(--nero-pannello);
     border: 1px solid var(--oro);
     border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
 }
 
 .carrello-header {
@@ -155,7 +148,7 @@ h1, h2, h3, .footer-brand {
 }
 
 .dati-cliente input {
-    background-color: #0e0e11;
+    background-color: #0b0b0d;
     color: var(--testo-chiaro);
     border: 1px solid var(--oro-bordo);
     border-radius: 8px;
@@ -185,32 +178,26 @@ h1, h2, h3, .footer-brand {
 .btn-whatsapp {
     width: 100%;
     margin-top: 1rem;
-    background-color: var(--oro);
-    color: #0b0b0c;
+    background: linear-gradient(135deg, var(--oro-chiaro), var(--oro), var(--oro-scuro));
+    color: #09090b;
     border: none;
     padding: 0.9rem 1.2rem;
     border-radius: 8px;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.8px;
     text-transform: uppercase;
     cursor: pointer;
-    transition: background-color 0.2s ease;
 }
 
-.btn-whatsapp:hover {
-    background-color: var(--oro-chiaro);
-}
-
-/* Filtri */
 .filtri {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 0.65rem;
     padding: 1.35rem 1rem;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    border-bottom: 1px solid rgba(201, 158, 46, 0.16);
 }
 
 .btn-filtro {
@@ -222,18 +209,16 @@ h1, h2, h3, .footer-brand {
     font-family: 'Montserrat', sans-serif;
     font-size: 0.82rem;
     cursor: pointer;
-    transition: all 0.2s ease;
 }
 
 .btn-filtro.attivo,
 .btn-filtro:hover {
-    background-color: var(--oro);
-    color: #0b0b0c;
+    background: linear-gradient(135deg, var(--oro-chiaro), var(--oro), var(--oro-scuro));
+    color: #09090b;
     border-color: var(--oro);
     font-weight: 600;
 }
 
-/* Griglia Prodotti */
 .griglia-prodotti {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
@@ -241,6 +226,7 @@ h1, h2, h3, .footer-brand {
     max-width: 1200px;
     margin: 2.2rem auto;
     padding: 0 1.25rem;
+    min-height: 120px;
 }
 
 .card-prodotto {
@@ -250,15 +236,22 @@ h1, h2, h3, .footer-brand {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
-.card-prodotto img {
+.box-immagine-prodotto {
     width: 100%;
-    height: 220px;
-    object-fit: cover;
-    background-color: #1c1c21;
+    height: 210px;
+    background: linear-gradient(145deg, #171510, #0d0d10);
     border-bottom: 1px solid var(--oro-bordo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.box-immagine-prodotto svg {
+    width: 100%;
+    height: 100%;
 }
 
 .card-info {
@@ -312,12 +305,11 @@ h1, h2, h3, .footer-brand {
     letter-spacing: 0.8px;
     text-transform: uppercase;
     cursor: pointer;
-    transition: all 0.2s ease;
 }
 
 .btn-aggiungi:hover {
-    background-color: var(--oro);
-    color: #0b0b0c;
+    background: linear-gradient(135deg, var(--oro-chiaro), var(--oro), var(--oro-scuro));
+    color: #09090b;
 }
 
 footer {
@@ -325,7 +317,7 @@ footer {
     padding: 2.5rem 1.25rem;
     margin-top: 3.5rem;
     border-top: 1px solid var(--oro-bordo);
-    background-color: #070708;
+    background-color: #060607;
     color: var(--testo-morbido);
     font-size: 0.85rem;
 }
