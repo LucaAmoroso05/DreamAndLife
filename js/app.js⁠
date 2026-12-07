@@ -1,9 +1,6 @@
-const NUMERO_WHATSAPP = "393923805957";
+const NUMERO_WHATSAPP = "393923805957"; // <-- Sostituisci con il tuo numero WhatsApp (es. 393401234567)
 
-const contenitore = document.getElementById("catalogo-prodotti");
-const pulsanti = document.querySelectorAll(".btn-filtro");
 let carrello = [];
-
 try {
     carrello = JSON.parse(localStorage.getItem("carrelloNegozio")) || [];
 } catch (e) {
@@ -12,45 +9,76 @@ try {
 
 function formattaEuro(valore) {
     const numero = Number(valore) || 0;
-    return `€ ${numero.toFixed(2).replace(".", ",")}`;
+    return "€ " + numero.toFixed(2).replace(".", ",");
+}
+
+function creaFotoProvvisoriaSVG(etichetta) {
+    const testoSicuro = String(etichetta || "PRODOTTO").replace(/[<>&"]/g, "");
+    return `
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${testoSicuro}">
+            <defs>
+                <linearGradient id="oroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e6c567"/>
+                    <stop offset="50%" stop-color="#c99e2e"/>
+                    <stop offset="100%" stop-color="#8f6c14"/>
+                </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="#121216"/>
+            <rect x="16" y="16" width="368" height="188" rx="10" fill="none" stroke="url(#oroGrad)" stroke-opacity="0.45" stroke-width="1.5"/>
+            <circle cx="200" cy="88" r="32" fill="none" stroke="url(#oroGrad)" stroke-width="1.8"/>
+            <path d="M188 88 L212 88 M200 76 L200 100" stroke="url(#oroGrad)" stroke-width="1.8"/>
+            <text x="200" y="148" text-anchor="middle" fill="#e6c567" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="3">${testoSicuro}</text>
+            <text x="200" y="170" text-anchor="middle" fill="#8f897d" font-family="Montserrat, sans-serif" font-size="10" letter-spacing="1.5">FOTO PROVVISORIA</text>
+        </svg>
+    `;
 }
 
 function mostraProdotti(prodottiDaMostrare) {
+    const contenitore = document.getElementById("catalogo-prodotti");
     if (!contenitore) return;
-    contenitore.innerHTML = "";
 
-    prodottiDaMostrare.forEach((prodotto) => {
-        const card = document.createElement("div");
-        card.className = "card-prodotto";
+    const elenco = Array.isArray(prodottiDaMostrare) ? prodottiDaMostrare : [];
+    if (elenco.length === 0) {
+        contenitore.innerHTML = "<p style='color:#aba598;text-align:center;grid-column:1/-1;'>Nessun prodotto in questa categoria.</p>";
+        return;
+    }
 
-        card.innerHTML = `
-            <img src="${prodotto.immagine}" alt="${prodotto.nome}" onerror="this.src='https://placehold.co/600x450/16161a/d4af37?text=Foto+Provvisoria'">
-            <div class="card-info">
-                <div>
-                    <span class="categoria-tag">${prodotto.categoria}</span>
-                    <h3>${prodotto.nome}</h3>
-                    <p>${prodotto.descrizione}</p>
+    contenitore.innerHTML = elenco
+        .map(
+            (prodotto) => `
+            <article class="card-prodotto">
+                <div class="box-immagine-prodotto">
+                    ${creaFotoProvvisoriaSVG(prodotto.etichettaFoto || prodotto.nome)}
                 </div>
-                <div>
-                    <div class="prezzo">${formattaEuro(prodotto.prezzo)}</div>
-                    <button type="button" class="btn-aggiungi" onclick="aggiungiAlCarrello(${prodotto.id})">Aggiungi al carrello</button>
+                <div class="card-info">
+                    <div>
+                        <span class="categoria-tag">${prodotto.categoria || "catalogo"}</span>
+                        <h3>${prodotto.nome}</h3>
+                        <p>${prodotto.descrizione || ""}</p>
+                    </div>
+                    <div>
+                        <div class="prezzo">${formattaEuro(prodotto.prezzo)}</div>
+                        <button type="button" class="btn-aggiungi" onclick="aggiungiAlCarrello(${prodotto.id})">Aggiungi al carrello</button>
+                    </div>
                 </div>
-            </div>
-        `;
-        contenitore.appendChild(card);
-    });
+            </article>
+        `
+        )
+        .join("");
 }
 
 function filtraProdotti(categoria, bottoneCliccato) {
+    const tuttiProdotti = window.listaProdotti || [];
+    const pulsanti = document.querySelectorAll(".btn-filtro");
     pulsanti.forEach((btn) => btn.classList.remove("attivo"));
     if (bottoneCliccato) {
         bottoneCliccato.classList.add("attivo");
     }
 
     if (categoria === "tutti") {
-        mostraProdotti(listaProdotti);
+        mostraProdotti(tuttiProdotti);
     } else {
-        const filtrati = listaProdotti.filter((p) => p.categoria === categoria);
+        const filtrati = tuttiProdotti.filter((p) => p.categoria === categoria);
         mostraProdotti(filtrati);
     }
 }
@@ -60,7 +88,8 @@ function calcolaTotale() {
 }
 
 function aggiungiAlCarrello(idProdotto) {
-    const prodotto = listaProdotti.find((p) => p.id === idProdotto);
+    const tuttiProdotti = window.listaProdotti || [];
+    const prodotto = tuttiProdotti.find((p) => p.id === idProdotto);
     if (!prodotto) return;
 
     const esistente = carrello.find((item) => item.id === idProdotto);
@@ -77,7 +106,7 @@ function aggiungiAlCarrello(idProdotto) {
 
     salvaEAggiornaCarrello();
     const pannello = document.getElementById("pannello-carrello");
-    if (pannello && pannello.classList.contains("nascosto")) {
+    if (pannello) {
         pannello.classList.remove("nascosto");
     }
 }
@@ -164,5 +193,9 @@ function inviaOrdineWhatsApp() {
     window.open(urlWhatsApp, "_blank");
 }
 
-mostraProdotti(listaProdotti);
+document.addEventListener("DOMContentLoaded", function () {
+    mostraProdotti(window.listaProdotti || []);
+    aggiornaInterfacciaCarrello();
+});
+mostraProdotti(window.listaProdotti || []);
 aggiornaInterfacciaCarrello();
