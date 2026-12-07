@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa & Stile - Oggettistica per la Casa</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Casa & Stile</h1>
+        <p>Oggettistica per la casa e idee regalo</p>
+        <button id="apri-carrello" class="btn-carrello" onclick="toggleCarrello()">
+            Carrello (<span id="conteggio-carrello">0</span>)
+        </button>
+    </header>
+
+    <aside id="pannello-carrello" class="carrello nascosto">
+        <div class="carrello-header">
+            <h2>Il tuo carrello</h2>
+            <button class="btn-chiudi" onclick="toggleCarrello()">✕</button>
+        </div>
+
+        <div id="elementi-carrello"></div>
+
+        <div class="dati-cliente">
+            <label for="nome-cliente">Nome e cognome *</label>
+            <input type="text" id="nome-cliente" placeholder="Es. Giulia Rossi">
+
+            <label for="consegna-cliente">Ritiro in negozio o indirizzo di spedizione *</label>
+            <input type="text" id="consegna-cliente" placeholder="Es. Ritiro in negozio oppure Via Roma 10, Milano">
+        </div>
+
+        <p class="totale-carrello">Totale: <strong id="totale-carrello">€ 0,00</strong></p>
+        <button class="btn-checkout" onclick="inviaOrdineWhatsApp()">Invia ordine su WhatsApp</button>
+    </aside>
+
+    <nav class="filtri">
+        <button class="btn-filtro attivo" onclick="filtraProdotti('tutti', this)">Tutti</button>
+        <button class="btn-filtro" onclick="filtraProdotti('casa', this)">Oggettistica Casa</button>
+        <button class="btn-filtro" onclick="filtraProdotti('cucina', this)">Cucina</button>
+        <button class="btn-filtro" onclick="filtraProdotti('regali', this)">Idee Regalo</button>
+    </nav>
+
+    <main id="catalogo-prodotti" class="griglia-prodotti"></main>
+
+    <footer>
+        <p>Casa & Stile - Info e ordini su WhatsApp</p>
+    </footer>
+
+    <script src="js/prodotti.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
