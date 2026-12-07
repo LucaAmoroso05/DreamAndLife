@@ -1,26 +1,26 @@
-const listaProdotti = [
+window.listaProdotti = [
     {
         id: 1,
-        nome: "Vaso Scultoreo Nero & Oro",
+        nome: "Vaso Scultoreo Oro & Nero",
         categoria: "casa",
         prezzo: 35.00,
-        immagine: "https://placehold.co/600x450/16161a/d4af37?text=Vaso+Nero+%26+Oro",
-        descrizione: "Vaso decorativo con finitura opaca e dettagli dorati."
+        etichettaFoto: "VASO CASA",
+        descrizione: "Vaso decorativo con linee eleganti e finitura satinata."
     },
     {
         id: 2,
         nome: "Servizio Tazzine da Caffè",
         categoria: "cucina",
         prezzo: 24.00,
-        immagine: "https://placehold.co/600x450/16161a/d4af37?text=Tazzine+Cucina",
-        descrizione: "Set elegante per la tavola quotidiana o le occasioni speciali."
+        etichettaFoto: "CUCINA",
+        descrizione: "Set raffinato per la tavola di tutti i giorni o per ospiti."
     },
     {
         id: 3,
-        nome: "Candela Profumata Ambra & Oro",
+        nome: "Candela Profumata Ambra",
         categoria: "regali",
         prezzo: 18.50,
-        immagine: "https://placehold.co/600x450/16161a/d4af37?text=Idea+Regalo",
-        descrizione: "Fragranza avvolgente in contenitore raffinato, ottima come regalo."
+        etichettaFoto: "IDEA REGALO",
+        descrizione: "Fragranza avvolgente in contenitore elegante, ideale come dono."
     }
 ];
