@@ -147,7 +147,7 @@ h1, h2, h3, .footer-brand {
     margin-top: 0.35rem;
 }
 
-.dati-cliente input {
+.dati-cliente input[type="text"] {
     background-color: #0b0b0d;
     color: var(--testo-chiaro);
     border: 1px solid var(--oro-bordo);
@@ -158,9 +158,36 @@ h1, h2, h3, .footer-brand {
     width: 100%;
 }
 
-.dati-cliente input:focus {
+.dati-cliente input[type="text"]:focus {
     outline: none;
     border-color: var(--oro);
+}
+
+.scelta-consegna {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+}
+
+.opzione-radio {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.88rem;
+    color: var(--testo-chiaro);
+    cursor: pointer;
+}
+
+.opzione-radio input[type="radio"] {
+    accent-color: var(--oro);
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+#blocco-indirizzo {
+    margin-top: 0.5rem;
 }
 
 .totale-carrello {
@@ -247,11 +274,6 @@ h1, h2, h3, .footer-brand {
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.box-immagine-prodotto svg {
-    width: 100%;
-    height: 100%;
 }
 
 .card-info {
