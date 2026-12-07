@@ -34,8 +34,22 @@
             <label for="nome-cliente">Nome e cognome *</label>
             <input type="text" id="nome-cliente" placeholder="Es. Giulia Rossi">
 
-            <label for="consegna-cliente">Ritiro in negozio o indirizzo di spedizione *</label>
-            <input type="text" id="consegna-cliente" placeholder="Es. Ritiro in negozio oppure Via Roma 10">
+            <label>Modalita di consegna *</label>
+            <div class="scelta-consegna">
+                <label class="opzione-radio">
+                    <input type="radio" name="tipo-consegna" value="negozio" checked onchange="aggiornaCampoIndirizzo()">
+                    <span>Ritiro in negozio</span>
+                </label>
+                <label class="opzione-radio">
+                    <input type="radio" name="tipo-consegna" value="indirizzo" onchange="aggiornaCampoIndirizzo()">
+                    <span>Indirizzo di spedizione</span>
+                </label>
+            </div>
+
+            <div id="blocco-indirizzo" class="nascosto">
+                <label for="indirizzo-cliente">Indirizzo completo *</label>
+                <input type="text" id="indirizzo-cliente" placeholder="Es. Via Roma 10, 80046 San Giorgio a Cremano NA">
+            </div>
         </div>
 
         <p class="totale-carrello">Totale: <strong id="totale-carrello">EUR 0,00</strong></p>
@@ -50,7 +64,6 @@
     </nav>
 
     <main id="catalogo-prodotti" class="griglia-prodotti">
-        <!-- QUI PUOI MODIFICARE IL PREZZO (es. data-prezzo="35.00" e EUR 35,00) -->
         <article class="card-prodotto" data-categoria="casa" data-nome="Vaso Scultoreo Oro e Nero" data-prezzo="35.00">
             <div class="box-immagine-prodotto">
                 <img src="https://picsum.photos/seed/dreamlife1/600/400" alt="Vaso Scultoreo Oro e Nero" style="width:100%;height:100%;object-fit:cover;">
@@ -119,6 +132,28 @@
         function apriChiudiCarrello() {
             var p = document.getElementById("pannello-carrello");
             if (p) p.classList.toggle("nascosto");
+        }
+
+        function getModalitaSelezionata() {
+            var radios = document.getElementsByName("tipo-consegna");
+            for (var i = 0; i < radios.length; i++) {
+                if (radios[i].checked) return radios[i].value;
+            }
+            return "negozio";
+        }
+
+        function aggiornaCampoIndirizzo() {
+            var blocco = document.getElementById("blocco-indirizzo");
+            var inputInd = document.getElementById("indirizzo-cliente");
+            if (!blocco) return;
+
+            if (getModalitaSelezionata() === "indirizzo") {
+                blocco.classList.remove("nascosto");
+                if (inputInd) inputInd.focus();
+            } else {
+                blocco.classList.add("nascosto");
+                if (inputInd) inputInd.value = "";
+            }
         }
 
         function filtra(cat, btn) {
@@ -198,13 +233,25 @@
                 alert("Aggiungi almeno un prodotto al carrello.");
                 return;
             }
+
             var nEl = document.getElementById("nome-cliente");
-            var cEl = document.getElementById("consegna-cliente");
             var nome = nEl ? nEl.value.trim() : "";
-            var cons = cEl ? cEl.value.trim() : "";
-            if (!nome || !cons) {
-                alert("Inserisci nome e modalita di ritiro o spedizione.");
+            if (!nome) {
+                alert("Inserisci nome e cognome.");
                 return;
+            }
+
+            var modalita = getModalitaSelezionata();
+            var consegnaTesto = "Ritiro in negozio";
+
+            if (modalita === "indirizzo") {
+                var indEl = document.getElementById("indirizzo-cliente");
+                var indirizzo = indEl ? indEl.value.trim() : "";
+                if (!indirizzo) {
+                    alert("Inserisci l'indirizzo di spedizione.");
+                    return;
+                }
+                consegnaTesto = "Spedizione a: " + indirizzo;
             }
 
             var righe = "";
@@ -215,7 +262,7 @@
                 righe += "- " + carrello[i].nome + " x" + carrello[i].qta + " (" + fmt(sub) + ")\n";
             }
 
-            var msg = "Ciao Dream & Life! Ordine:\n\nCliente: " + nome + "\nConsegna/Ritiro: " + cons + "\n\nProdotti:\n" + righe + "\nTotale: " + fmt(tot);
+            var msg = "Ciao Dream & Life! Ordine:\n\nCliente: " + nome + "\nConsegna: " + consegnaTesto + "\n\nProdotti:\n" + righe + "\nTotale: " + fmt(tot);
             window.open("https://wa.me/" + TEL_WA + "?text=" + encodeURIComponent(msg), "_blank");
         }
     </script>
