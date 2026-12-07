@@ -52,8 +52,31 @@
             </div>
 
             <div id="blocco-indirizzo" class="nascosto">
-                <label for="indirizzo-cliente">Indirizzo completo *</label>
-                <input type="text" id="indirizzo-cliente" placeholder="Es. Via Roma 10, 80046 San Giorgio a Cremano NA">
+                <div class="campo-gruppo">
+                    <label for="via-civico">Via / Piazza e numero civico *</label>
+                    <input type="text" id="via-civico" placeholder="Es. Via Roma 12">
+                </div>
+
+                <div class="riga-campi-doppi">
+                    <div class="campo-gruppo">
+                        <label for="cap-cliente">CAP *</label>
+                        <input type="text" id="cap-cliente" inputmode="numeric" maxlength="5" placeholder="Es. 80046">
+                    </div>
+                    <div class="campo-gruppo">
+                        <label for="provincia-cliente">Provincia *</label>
+                        <input type="text" id="provincia-cliente" maxlength="2" placeholder="Es. NA">
+                    </div>
+                </div>
+
+                <div class="campo-gruppo">
+                    <label for="citta-cliente">Citta / Comune *</label>
+                    <input type="text" id="citta-cliente" placeholder="Es. San Giorgio a Cremano">
+                </div>
+
+                <div class="campo-gruppo">
+                    <label for="note-spedizione">Citofono / Scala / Note corriere</label>
+                    <input type="text" id="note-spedizione" placeholder="Es. Scala B, citofono Rossi">
+                </div>
             </div>
         </div>
 
@@ -156,17 +179,25 @@
             return "negozio";
         }
 
+        function svuotaCampiSpedizione() {
+            var ids = ["via-civico", "cap-cliente", "provincia-cliente", "citta-cliente", "note-spedizione"];
+            for (var i = 0; i < ids.length; i++) {
+                var el = document.getElementById(ids[i]);
+                if (el) el.value = "";
+            }
+        }
+
         function aggiornaCampoIndirizzo() {
             var blocco = document.getElementById("blocco-indirizzo");
-            var inputInd = document.getElementById("indirizzo-cliente");
+            var viaEl = document.getElementById("via-civico");
             if (!blocco) return;
 
             if (getModalitaSelezionata() === "indirizzo") {
                 blocco.classList.remove("nascosto");
-                if (inputInd) inputInd.focus();
+                if (viaEl) viaEl.focus();
             } else {
                 blocco.classList.add("nascosto");
-                if (inputInd) inputInd.value = "";
+                svuotaCampiSpedizione();
             }
         }
 
@@ -264,13 +295,23 @@
             var consegnaTesto = "Ritiro in negozio";
 
             if (modalita === "indirizzo") {
-                var indEl = document.getElementById("indirizzo-cliente");
-                var indirizzo = indEl ? indEl.value.trim() : "";
-                if (!indirizzo) {
-                    alert("Inserisci l'indirizzo di spedizione.");
+                var via = (document.getElementById("via-civico") || { value: "" }).value.trim();
+                var cap = (document.getElementById("cap-cliente") || { value: "" }).value.trim();
+                var prov = (document.getElementById("provincia-cliente") || { value: "" }).value.trim().toUpperCase();
+                var citta = (document.getElementById("citta-cliente") || { value: "" }).value.trim();
+                var note = (document.getElementById("note-spedizione") || { value: "" }).value.trim();
+
+                if (!via || !cap || !citta || !prov) {
+                    alert("Compila via/civico, CAP, citta e provincia per la spedizione.");
                     return;
                 }
-                consegnaTesto = "Spedizione a: " + indirizzo;
+
+                consegnaTesto = "Spedizione a:\n" +
+                    "Indirizzo: " + via + "\n" +
+                    "CAP: " + cap + " - Citta: " + citta + " (" + prov + ")";
+                if (note) {
+                    consegnaTesto += "\nNote: " + note;
+                }
             }
 
             var righe = "";
@@ -281,7 +322,7 @@
                 righe += "- " + carrello[i].nome + " x" + carrello[i].qta + " (" + fmt(sub) + ")\n";
             }
 
-            var msg = "Ciao Dream & Life! Ordine:\n\nCliente: " + nome + "\nConsegna: " + consegnaTesto + "\n\nProdotti:\n" + righe + "\nTotale: " + fmt(tot);
+            var msg = "Ciao Dream & Life! Ordine:\n\nCliente: " + nome + "\n" + consegnaTesto + "\n\nProdotti:\n" + righe + "\nTotale: " + fmt(tot);
             window.open("https://wa.me/" + TEL_WA + "?text=" + encodeURIComponent(msg), "_blank");
         }
     </script>
