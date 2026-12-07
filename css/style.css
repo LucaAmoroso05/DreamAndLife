@@ -1,65 +1,120 @@
+:root {
+    --nero-sfondo: #0b0b0c;
+    --nero-card: #141417;
+    --nero-pannello: #18181c;
+    --oro: #d4af37;
+    --oro-chiaro: #f0d77f;
+    --oro-bordo: rgba(212, 175, 55, 0.35);
+    --testo-chiaro: #f5f3ee;
+    --testo-morbido: #b8b2a6;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
 }
 
 body {
-    background-color: #faf9f6;
-    color: #333;
+    background-color: var(--nero-sfondo);
+    color: var(--testo-chiaro);
+    font-family: 'Montserrat', sans-serif;
     line-height: 1.6;
 }
 
-header {
-    background-color: #2c3e50;
-    color: #ffffff;
+h1, h2, h3, .footer-brand {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--oro);
+    letter-spacing: 0.5px;
+}
+
+/* Header */
+.hero {
     text-align: center;
-    padding: 2.5rem 1rem;
+    padding: 3.5rem 1.25rem 2.8rem;
+    background: radial-gradient(circle at top, #1d1911 0%, var(--nero-sfondo) 72%);
+    border-bottom: 1px solid var(--oro-bordo);
 }
 
-header h1 {
-    font-size: 2.2rem;
-    margin-bottom: 0.4rem;
+.sottotitolo-oro {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--oro-chiaro);
+    margin-bottom: 0.75rem;
 }
 
-.btn-carrello {
-    margin-top: 1rem;
-    background-color: #e67e22;
-    color: #ffffff;
-    border: none;
-    padding: 0.7rem 1.4rem;
-    border-radius: 25px;
-    font-size: 1rem;
-    font-weight: bold;
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+}
+
+.descrizione-hero {
+    max-width: 540px;
+    margin: 0 auto 1.5rem;
+    font-size: 0.92rem;
+    font-weight: 300;
+    color: var(--testo-morbido);
+}
+
+/* Pulsanti Oro */
+.btn-oro-pieno {
+    background-color: var(--oro);
+    color: #0b0b0c;
+    border: 1px solid var(--oro);
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     cursor: pointer;
+    transition: all 0.25s ease;
 }
 
+.btn-oro-pieno:hover {
+    background-color: var(--oro-chiaro);
+}
+
+/* Carrello */
 .nascosto {
-    display: none;
+    display: none !important;
 }
 
 .carrello {
-    max-width: 600px;
+    max-width: 620px;
     margin: 1.5rem auto;
     padding: 1.5rem;
-    background: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
-    border: 1px solid #eaeaea;
+    background-color: var(--nero-pannello);
+    border: 1px solid var(--oro);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
 }
 
 .carrello-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding-bottom: 0.75rem;
     margin-bottom: 1rem;
+    border-bottom: 1px solid var(--oro-bordo);
+}
+
+.carrello-header h2 {
+    font-size: 1.8rem;
 }
 
 .btn-chiudi {
-    background: none;
-    border: none;
-    font-size: 1.2rem;
+    background: transparent;
+    color: var(--oro);
+    border: 1px solid var(--oro-bordo);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1rem;
     cursor: pointer;
 }
 
@@ -67,155 +122,215 @@ header h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid #eee;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.88rem;
 }
 
-.riga-carrello button {
-    background: #e74c3c;
-    color: #ffffff;
-    border: none;
+.riga-carrello .btn-rimuovi {
+    background: transparent;
+    color: var(--oro-chiaro);
+    border: 1px solid var(--oro-bordo);
     padding: 0.25rem 0.55rem;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
+    font-size: 0.8rem;
 }
 
 .dati-cliente {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.45rem;
     margin-top: 1rem;
-    padding-top: 0.8rem;
-    border-top: 1px solid #eee;
+    padding-top: 1rem;
+    border-top: 1px solid var(--oro-bordo);
 }
 
 .dati-cliente label {
-    font-size: 0.85rem;
-    font-weight: bold;
-    color: #2c3e50;
-    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--oro-chiaro);
+    margin-top: 0.35rem;
 }
 
 .dati-cliente input {
-    padding: 0.65rem;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 0.95rem;
+    background-color: #0e0e11;
+    color: var(--testo-chiaro);
+    border: 1px solid var(--oro-bordo);
+    border-radius: 8px;
+    padding: 0.7rem 0.85rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
     width: 100%;
+}
+
+.dati-cliente input:focus {
+    outline: none;
+    border-color: var(--oro);
 }
 
 .totale-carrello {
-    font-size: 1.2rem;
-    margin-top: 1rem;
     text-align: right;
+    font-size: 1.05rem;
+    color: var(--testo-morbido);
+    margin-top: 1.1rem;
 }
 
-.btn-checkout {
+.totale-carrello strong {
+    color: var(--oro);
+    font-size: 1.25rem;
+}
+
+.btn-whatsapp {
     width: 100%;
     margin-top: 1rem;
-    background-color: #25d366;
-    color: #ffffff;
+    background-color: var(--oro);
+    color: #0b0b0c;
     border: none;
-    padding: 0.85rem;
-    border-radius: 6px;
-    font-size: 1rem;
-    font-weight: bold;
+    padding: 0.9rem 1.2rem;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
+.btn-whatsapp:hover {
+    background-color: var(--oro-chiaro);
+}
+
+/* Filtri */
 .filtri {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
-    padding: 1.5rem;
-    background-color: #ffffff;
-    border-bottom: 1px solid #eaeaea;
+    gap: 0.65rem;
+    padding: 1.35rem 1rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.16);
 }
 
 .btn-filtro {
-    padding: 0.6rem 1.2rem;
-    border: 1px solid #2c3e50;
     background: transparent;
-    color: #2c3e50;
-    border-radius: 20px;
+    color: var(--oro-chiaro);
+    border: 1px solid var(--oro-bordo);
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
     cursor: pointer;
-    font-size: 0.95rem;
+    transition: all 0.2s ease;
 }
 
-.btn-filtro.attivo, .btn-filtro:hover {
-    background-color: #2c3e50;
-    color: #ffffff;
+.btn-filtro.attivo,
+.btn-filtro:hover {
+    background-color: var(--oro);
+    color: #0b0b0c;
+    border-color: var(--oro);
+    font-weight: 600;
 }
 
+/* Griglia Prodotti */
 .griglia-prodotti {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 1.75rem;
     max-width: 1200px;
-    margin: 2rem auto;
-    padding: 0 1.5rem;
+    margin: 2.2rem auto;
+    padding: 0 1.25rem;
 }
 
 .card-prodotto {
-    background: #ffffff;
-    border-radius: 8px;
+    background-color: var(--nero-card);
+    border: 1px solid var(--oro-bordo);
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
     display: flex;
     flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 .card-prodotto img {
     width: 100%;
-    height: 240px;
+    height: 220px;
     object-fit: cover;
-    background-color: #eee;
+    background-color: #1c1c21;
+    border-bottom: 1px solid var(--oro-bordo);
 }
 
 .card-info {
-    padding: 1.2rem;
+    padding: 1.25rem;
     flex-grow: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 1rem;
 }
 
 .categoria-tag {
-    font-size: 0.75rem;
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    color: #888;
+    color: var(--oro-chiaro);
+    margin-bottom: 0.35rem;
 }
 
 .card-info h3 {
-    margin: 0.4rem 0;
-    font-size: 1.2rem;
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+}
+
+.card-info p {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--testo-morbido);
 }
 
 .prezzo {
-    font-weight: bold;
-    color: #2c3e50;
-    font-size: 1.1rem;
-    margin-top: 0.8rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--oro);
+    margin-bottom: 0.75rem;
 }
 
 .btn-aggiungi {
-    margin-top: 0.8rem;
     width: 100%;
-    background-color: #2c3e50;
-    color: #ffffff;
-    border: none;
-    padding: 0.7rem;
-    border-radius: 6px;
+    background-color: transparent;
+    color: var(--oro);
+    border: 1px solid var(--oro);
+    padding: 0.72rem 1rem;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
     cursor: pointer;
-    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.btn-aggiungi:hover {
+    background-color: var(--oro);
+    color: #0b0b0c;
 }
 
 footer {
     text-align: center;
-    padding: 2rem;
-    background-color: #2c3e50;
-    color: #ffffff;
-    margin-top: 4rem;
-    font-size: 0.9rem;
+    padding: 2.5rem 1.25rem;
+    margin-top: 3.5rem;
+    border-top: 1px solid var(--oro-bordo);
+    background-color: #070708;
+    color: var(--testo-morbido);
+    font-size: 0.85rem;
+}
+
+.footer-brand {
+    font-size: 1.6rem;
+    margin-bottom: 0.25rem;
 }
