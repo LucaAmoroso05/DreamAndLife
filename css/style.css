@@ -30,7 +30,6 @@ h1, h2, h3, .footer-brand {
     letter-spacing: 0.6px;
 }
 
-/* Barra in alto con pulsante Carrello a destra */
 .barra-superiore {
     position: sticky;
     top: 0;
@@ -88,7 +87,6 @@ h1, h2, h3, .footer-brand {
     cursor: pointer;
 }
 
-/* Sfondo scuro dietro il drawer */
 .overlay-carrello {
     position: fixed;
     inset: 0;
@@ -104,7 +102,6 @@ h1, h2, h3, .footer-brand {
     pointer-events: auto;
 }
 
-/* Scheda a comparsa dal lato destro fino a metà schermo */
 .carrello-drawer {
     position: fixed;
     top: 0;
@@ -243,7 +240,26 @@ h1, h2, h3, .footer-brand {
 }
 
 #blocco-indirizzo {
-    margin-top: 0.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    background-color: #0e0e12;
+    border: 1px solid rgba(201, 158, 46, 0.24);
+    border-radius: 8px;
+}
+
+.riga-campi-doppi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.campo-gruppo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
 }
 
 .nascosto {
@@ -278,7 +294,6 @@ h1, h2, h3, .footer-brand {
     cursor: pointer;
 }
 
-/* Filtri */
 .filtri {
     display: flex;
     justify-content: center;
@@ -307,7 +322,6 @@ h1, h2, h3, .footer-brand {
     font-weight: 600;
 }
 
-/* Griglia Prodotti */
 .griglia-prodotti {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
