@@ -1,0 +1,144 @@
+const NUMERO_WHATSAPP = "393923805957";
+
+const contenitore = document.getElementById('catalogo-prodotti');
+const pulsanti = document.querySelectorAll('.btn-filtro');
+let carrello = JSON.parse(localStorage.getItem('carrelloNegozio')) || [];
+
+function mostraProdotti(prodottiDaMostrare) {
+    contenitore.innerHTML = '';
+
+    prodottiDaMostrare.forEach(prodotto => {
+        const card = document.createElement('div');
+        card.classList.add('card-prodotto');
+
+        card.innerHTML = `
+            <img src="${prodotto.immagine}" alt="${prodotto.nome}" onerror="this.src='https://placehold.co/600x400/eeeeee/333333?text=Foto+Prodotto'">
+            <div class="card-info">
+                <div>
+                    <span class="categoria-tag">${prodotto.categoria}</span>
+                    <h3>${prodotto.nome}</h3>
+                    <p>${prodotto.descrizione}</p>
+                </div>
+                <div>
+                    <div class="prezzo">${prodotto.prezzo}</div>
+                    <button class="btn-aggiungi" onclick="aggiungiAlCarrello(${prodotto.id})">Aggiungi al carrello</button>
+                </div>
+            </div>
+        `;
+        contenitore.appendChild(card);
+    });
+}
+
+function filtraProdotti(categoria, bottoneCliccato) {
+    pulsanti.forEach(btn => btn.classList.remove('attivo'));
+    bottoneCliccato.classList.add('attivo');
+
+    if (categoria === 'tutti') {
+        mostraProdotti(listaProdotti);
+    } else {
+        const filtrati = listaProdotti.filter(p => p.categoria === categoria);
+        mostraProdotti(filtrati);
+    }
+}
+
+function parsePrezzo(prezzoStr) {
+    const pulito = prezzoStr.replace('€', '').replace(/\./g, '').replace(',', '.').trim();
+    return parseFloat(pulito) || 0;
+}
+
+function calcolaTotale() {
+    return carrello.reduce((acc, item) => acc + (parsePrezzo(item.prezzo) * item.quantita), 0);
+}
+
+function aggiungiAlCarrello(idProdotto) {
+    const prodotto = listaProdotti.find(p => p.id === idProdotto);
+    if (!prodotto) return;
+
+    const esistente = carrello.find(item => item.id === idProdotto);
+    if (esistente) {
+        esistente.quantita += 1;
+    } else {
+        carrello.push({ ...prodotto, quantita: 1 });
+    }
+
+    salvaEAggiornaCarrello();
+}
+
+function rimuoviDalCarrello(idProdotto) {
+    carrello = carrello.filter(item => item.id !== idProdotto);
+    salvaEAggiornaCarrello();
+}
+
+function salvaEAggiornaCarrello() {
+    localStorage.setItem('carrelloNegozio', JSON.stringify(carrello));
+    aggiornaInterfacciaCarrello();
+}
+
+function aggiornaInterfacciaCarrello() {
+    const conteggioEl = document.getElementById('conteggio-carrello');
+    const elementiEl = document.getElementById('elementi-carrello');
+    const totaleEl = document.getElementById('totale-carrello');
+
+    const totalePezzi = carrello.reduce((acc, item) => acc + item.quantita, 0);
+    conteggioEl.textContent = totalePezzi;
+
+    if (carrello.length === 0) {
+        elementiEl.innerHTML = '<p>Il carrello è vuoto.</p>';
+        totaleEl.textContent = '€ 0,00';
+        return;
+    }
+
+    elementiEl.innerHTML = carrello.map(item => `
+        <div class="riga-carrello">
+            <span>${item.nome} (x${item.quantita})</span>
+            <span>${item.prezzo}</span>
+            <button onclick="rimuoviDalCarrello(${item.id})">✕</button>
+        </div>
+    `).join('');
+
+    const totale = calcolaTotale();
+    totaleEl.textContent = `€ ${totale.toFixed(2).replace('.', ',')}`;
+}
+
+function toggleCarrello() {
+    const pannello = document.getElementById('pannello-carrello');
+    pannello.classList.toggle('nascosto');
+}
+
+function inviaOrdineWhatsApp() {
+    if (carrello.length === 0) {
+        alert('Aggiungi almeno un prodotto al carrello prima di inviare l’ordine.');
+        return;
+    }
+
+    const nomeInput = document.getElementById('nome-cliente');
+    const consegnaInput = document.getElementById('consegna-cliente');
+
+    const nome = nomeInput ? nomeInput.value.trim() : '';
+    const consegna = consegnaInput ? consegnaInput.value.trim() : '';
+
+    if (!nome || !consegna) {
+        alert('Inserisci nome e modalità di ritiro/spedizione prima di inviare l’ordine.');
+        return;
+    }
+
+    const righe = carrello.map(item =>
+        `- ${item.nome} x${item.quantita} (${item.prezzo})`
+    ).join('\n');
+
+    const totaleFormattato = `€ ${calcolaTotale().toFixed(2).replace('.', ',')}`;
+
+    const messaggio =
+        `Ciao! Vorrei inviare questo ordine e ricevere i dettagli per il pagamento:\n\n` +
+        `Cliente: ${nome}\n` +
+        `Consegna/Ritiro: ${consegna}\n\n` +
+        `Prodotti:\n${righe}\n\n` +
+        `Totale: ${totaleFormattato}`;
+
+    const urlWhatsApp = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(messaggio)}`;
+
+    window.open(urlWhatsApp, '_blank');
+}
+
+mostraProdotti(listaProdotti);
+aggiornaInterfacciaCarrello();
