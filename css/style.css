@@ -1,7 +1,7 @@
 :root {
     --nero-sfondo: #09090b;
     --nero-card: #121215;
-    --nero-pannello: #16161a;
+    --nero-pannello: #141418;
     --oro: #c99e2e;
     --oro-chiaro: #e6c567;
     --oro-scuro: #8f6c14;
@@ -21,6 +21,7 @@ body {
     color: var(--testo-chiaro);
     font-family: 'Montserrat', sans-serif;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 h1, h2, h3, .footer-brand {
@@ -29,9 +30,23 @@ h1, h2, h3, .footer-brand {
     letter-spacing: 0.6px;
 }
 
+/* Barra in alto con pulsante Carrello a destra */
+.barra-superiore {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0.85rem 1.25rem;
+    background-color: rgba(9, 9, 11, 0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201, 158, 46, 0.16);
+}
+
 .hero {
     text-align: center;
-    padding: 3.5rem 1.25rem 2.8rem;
+    padding: 3rem 1.25rem 2.6rem;
     background: radial-gradient(circle at top, #1f190c 0%, var(--nero-sfondo) 72%);
     border-bottom: 1px solid var(--oro-bordo);
 }
@@ -53,7 +68,7 @@ h1, h2, h3, .footer-brand {
 
 .descrizione-hero {
     max-width: 540px;
-    margin: 0 auto 1.5rem;
+    margin: 0 auto;
     font-size: 0.9rem;
     font-weight: 300;
     color: var(--testo-morbido);
@@ -63,28 +78,55 @@ h1, h2, h3, .footer-brand {
     background: linear-gradient(135deg, var(--oro-chiaro), var(--oro), var(--oro-scuro));
     color: #09090b;
     border: 1px solid var(--oro);
-    padding: 0.75rem 1.6rem;
+    padding: 0.65rem 1.3rem;
     border-radius: 999px;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     cursor: pointer;
 }
 
-.nascosto {
-    display: none !important;
+/* Sfondo scuro dietro il drawer */
+.overlay-carrello {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background-color: rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
 }
 
-.carrello {
-    max-width: 620px;
-    margin: 1.5rem auto;
-    padding: 1.5rem;
+.overlay-carrello.aperto {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Scheda a comparsa dal lato destro fino a metà schermo */
+.carrello-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 100;
+    width: 50vw;
+    min-width: 310px;
+    max-width: 100vw;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 1.35rem 1.15rem 2rem;
     background-color: var(--nero-pannello);
-    border: 1px solid var(--oro);
-    border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    border-left: 1px solid var(--oro);
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.8);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.carrello-drawer.aperto {
+    transform: translateX(0);
 }
 
 .carrello-header {
@@ -97,38 +139,52 @@ h1, h2, h3, .footer-brand {
 }
 
 .carrello-header h2 {
-    font-size: 1.8rem;
+    font-size: 1.65rem;
 }
 
 .btn-chiudi {
     background: transparent;
     color: var(--oro);
     border: 1px solid var(--oro-bordo);
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    font-size: 1rem;
+    font-size: 0.95rem;
     cursor: pointer;
 }
 
 .riga-carrello {
     display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.84rem;
+}
+
+.riga-carrello-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.riga-carrello-bottom {
+    display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.65rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 0.88rem;
+    color: var(--oro-chiaro);
+    font-size: 0.82rem;
 }
 
 .riga-carrello .btn-rimuovi {
     background: transparent;
     color: var(--oro-chiaro);
     border: 1px solid var(--oro-bordo);
-    padding: 0.25rem 0.55rem;
+    padding: 0.2rem 0.5rem;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
 }
 
 .dati-cliente {
@@ -141,10 +197,10 @@ h1, h2, h3, .footer-brand {
 }
 
 .dati-cliente label {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 500;
     color: var(--oro-chiaro);
-    margin-top: 0.35rem;
+    margin-top: 0.3rem;
 }
 
 .dati-cliente input[type="text"] {
@@ -152,9 +208,9 @@ h1, h2, h3, .footer-brand {
     color: var(--testo-chiaro);
     border: 1px solid var(--oro-bordo);
     border-radius: 8px;
-    padding: 0.7rem 0.85rem;
+    padding: 0.65rem 0.75rem;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     width: 100%;
 }
 
@@ -166,40 +222,44 @@ h1, h2, h3, .footer-brand {
 .scelta-consegna {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 0.35rem;
+    gap: 0.45rem;
+    margin-top: 0.25rem;
 }
 
 .opzione-radio {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
-    font-size: 0.88rem;
+    gap: 0.5rem;
+    font-size: 0.82rem;
     color: var(--testo-chiaro);
     cursor: pointer;
 }
 
 .opzione-radio input[type="radio"] {
     accent-color: var(--oro);
-    width: 17px;
-    height: 17px;
+    width: 16px;
+    height: 16px;
     cursor: pointer;
 }
 
 #blocco-indirizzo {
-    margin-top: 0.5rem;
+    margin-top: 0.45rem;
+}
+
+.nascosto {
+    display: none !important;
 }
 
 .totale-carrello {
     text-align: right;
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     color: var(--testo-morbido);
     margin-top: 1.1rem;
 }
 
 .totale-carrello strong {
     color: var(--oro);
-    font-size: 1.25rem;
+    font-size: 1.2rem;
 }
 
 .btn-whatsapp {
@@ -208,16 +268,17 @@ h1, h2, h3, .footer-brand {
     background: linear-gradient(135deg, var(--oro-chiaro), var(--oro), var(--oro-scuro));
     color: #09090b;
     border: none;
-    padding: 0.9rem 1.2rem;
+    padding: 0.85rem 1rem;
     border-radius: 8px;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
     cursor: pointer;
 }
 
+/* Filtri */
 .filtri {
     display: flex;
     justify-content: center;
@@ -246,6 +307,7 @@ h1, h2, h3, .footer-brand {
     font-weight: 600;
 }
 
+/* Griglia Prodotti */
 .griglia-prodotti {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
