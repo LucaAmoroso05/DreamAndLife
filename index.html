@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dream & Life — Oggettistica per la Casa</title>
+    <title>Dream &amp; Life — Oggettistica per la Casa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -12,10 +12,10 @@
 <body>
 
     <header class="hero">
-        <span class="sottotitolo-oro">OGGETTISTICA PER LA CASA & DETTAGLI</span>
-        <h1>Dream & Life</h1>
+        <span class="sottotitolo-oro">OGGETTISTICA PER LA CASA &amp; DETTAGLI</span>
+        <h1>Dream &amp; Life</h1>
         <p class="descrizione-hero">Oggetti selezionati con cura, linee essenziali e atmosfera d'autore per ogni spazio.</p>
-        <button id="apri-carrello" type="button" class="btn-oro-pieno" onclick="toggleCarrello()">
+        <button id="apri-carrello" type="button" class="btn-oro-pieno" onclick="apriChiudiCarrello()">
             Carrello (<span id="conteggio-carrello">0</span>)
         </button>
     </header>
@@ -23,11 +23,11 @@
     <aside id="pannello-carrello" class="carrello nascosto">
         <div class="carrello-header">
             <h2>Il Tuo Carrello</h2>
-            <button type="button" class="btn-chiudi" onclick="toggleCarrello()">✕</button>
+            <button type="button" class="btn-chiudi" onclick="apriChiudiCarrello()">X</button>
         </div>
 
         <div id="elementi-carrello">
-            <p>Il carrello è vuoto. Tocca "Aggiungi al carrello" su un articolo per iniziare.</p>
+            <p>Il carrello e vuoto. Tocca Aggiungi al carrello su un articolo.</p>
         </div>
 
         <div class="dati-cliente">
@@ -35,178 +35,189 @@
             <input type="text" id="nome-cliente" placeholder="Es. Giulia Rossi">
 
             <label for="consegna-cliente">Ritiro in negozio o indirizzo di spedizione *</label>
-            <input type="text" id="consegna-cliente" placeholder="Es. Ritiro in negozio oppure Via Roma 10, Napoli">
+            <input type="text" id="consegna-cliente" placeholder="Es. Ritiro in negozio oppure Via Roma 10">
         </div>
 
-        <p class="totale-carrello">Totale: <strong id="totale-carrello">€ 0,00</strong></p>
-        <button type="button" class="btn-whatsapp" onclick="inviaOrdineWhatsApp()">Invia Ordine su WhatsApp</button>
+        <p class="totale-carrello">Totale: <strong id="totale-carrello">EUR 0,00</strong></p>
+        <button type="button" class="btn-whatsapp" onclick="mandaWhatsApp()">Invia Ordine su WhatsApp</button>
     </aside>
 
     <nav class="filtri">
-        <button type="button" class="btn-filtro attivo" onclick="filtraProdotti('tutti', this)">Tutti</button>
-        <button type="button" class="btn-filtro" onclick="filtraProdotti('casa', this)">Oggettistica Casa</button>
-        <button type="button" class="btn-filtro" onclick="filtraProdotti('cucina', this)">Cucina</button>
-        <button type="button" class="btn-filtro" onclick="filtraProdotti('regali', this)">Idee Regalo</button>
+        <button type="button" class="btn-filtro attivo" onclick="filtra('tutti', this)">Tutti</button>
+        <button type="button" class="btn-filtro" onclick="filtra('casa', this)">Oggettistica Casa</button>
+        <button type="button" class="btn-filtro" onclick="filtra('cucina', this)">Cucina</button>
+        <button type="button" class="btn-filtro" onclick="filtra('regali', this)">Idee Regalo</button>
     </nav>
 
-    <main id="catalogo-prodotti" class="griglia-prodotti"></main>
+    <main id="catalogo-prodotti" class="griglia-prodotti">
+        <!-- QUI PUOI MODIFICARE IL PREZZO (es. data-prezzo="35.00" e EUR 35,00) -->
+        <article class="card-prodotto" data-categoria="casa" data-nome="Vaso Scultoreo Oro e Nero" data-prezzo="35.00">
+            <div class="box-immagine-prodotto">
+                <img src="https://picsum.photos/seed/dreamlife1/600/400" alt="Vaso Scultoreo Oro e Nero" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div class="card-info">
+                <div>
+                    <span class="categoria-tag">casa</span>
+                    <h3>Vaso Scultoreo Oro e Nero</h3>
+                    <p>Vaso decorativo con linee eleganti e finitura satinata.</p>
+                </div>
+                <div>
+                    <div class="prezzo">EUR 35,00</div>
+                    <button type="button" class="btn-aggiungi" onclick="aggiungiDalCard(this)">Aggiungi al carrello</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="card-prodotto" data-categoria="cucina" data-nome="Servizio Tazzine da Caffe" data-prezzo="24.00">
+            <div class="box-immagine-prodotto">
+                <img src="https://picsum.photos/seed/dreamlife2/600/400" alt="Servizio Tazzine da Caffe" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div class="card-info">
+                <div>
+                    <span class="categoria-tag">cucina</span>
+                    <h3>Servizio Tazzine da Caffe</h3>
+                    <p>Set raffinato per la tavola di tutti i giorni o per ospiti.</p>
+                </div>
+                <div>
+                    <div class="prezzo">EUR 24,00</div>
+                    <button type="button" class="btn-aggiungi" onclick="aggiungiDalCard(this)">Aggiungi al carrello</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="card-prodotto" data-categoria="regali" data-nome="Candela Profumata Ambra" data-prezzo="18.50">
+            <div class="box-immagine-prodotto">
+                <img src="https://picsum.photos/seed/dreamlife3/600/400" alt="Candela Profumata Ambra" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div class="card-info">
+                <div>
+                    <span class="categoria-tag">regali</span>
+                    <h3>Candela Profumata Ambra</h3>
+                    <p>Fragranza avvolgente in contenitore elegante, ideale come dono.</p>
+                </div>
+                <div>
+                    <div class="prezzo">EUR 18,50</div>
+                    <button type="button" class="btn-aggiungi" onclick="aggiungiDalCard(this)">Aggiungi al carrello</button>
+                </div>
+            </div>
+        </article>
+    </main>
 
     <footer>
-        <p class="footer-brand">Dream & Life</p>
+        <p class="footer-brand">Dream &amp; Life</p>
         <p>Ordini diretti e assistenza dedicata su WhatsApp</p>
     </footer>
 
     <script>
-        const NUMERO_WHATSAPP = "393923805957";
+        var TEL_WA = "393923805957";
+        var carrello = [];
 
-        // Qui puoi cambiare nome, categoria, prezzo o aggiungere altri articoli
-        const listaProdotti = [
-            {
-                id: 1,
-                nome: "Vaso Scultoreo Oro & Nero",
-                categoria: "casa",
-                prezzo: 35.00,
-                foto: "https://picsum.photos/seed/dreamlife1/600/400",
-                descrizione: "Vaso decorativo con linee eleganti e finitura satinata."
-            },
-            {
-                id: 2,
-                nome: "Servizio Tazzine da Caffè",
-                categoria: "cucina",
-                prezzo: 24.00,
-                foto: "https://picsum.photos/seed/dreamlife2/600/400",
-                descrizione: "Set raffinato per la tavola di tutti i giorni o per ospiti."
-            },
-            {
-                id: 3,
-                nome: "Candela Profumata Ambra",
-                categoria: "regali",
-                prezzo: 18.50,
-                foto: "https://picsum.photos/seed/dreamlife3/600/400",
-                descrizione: "Fragranza avvolgente in contenitore elegante, ideale come dono."
-            }
-        ];
-
-        let carrello = [];
-
-        function formattaEuro(valore) {
-            return "€ " + (Number(valore) || 0).toFixed(2).replace(".", ",");
+        function fmt(n) {
+            return "EUR " + Number(n || 0).toFixed(2).replace(".", ",");
         }
 
-        function mostraProdotti(items) {
-            const box = document.getElementById("catalogo-prodotti");
-            if (!box) return;
-
-            box.innerHTML = items.map(function (p) {
-                return (
-                    '<article class="card-prodotto">' +
-                        '<div class="box-immagine-prodotto">' +
-                            '<img src="' + p.foto + '" alt="' + p.nome + '" style="width:100%;height:100%;object-fit:cover;">' +
-                        '</div>' +
-                        '<div class="card-info">' +
-                            '<div>' +
-                                '<span class="categoria-tag">' + p.categoria + '</span>' +
-                                '<h3>' + p.nome + '</h3>' +
-                                '<p>' + p.descrizione + '</p>' +
-                            '</div>' +
-                            '<div>' +
-                                '<div class="prezzo">' + formattaEuro(p.prezzo) + '</div>' +
-                                '<button type="button" class="btn-aggiungi" onclick="aggiungiAlCarrello(' + p.id + ')">Aggiungi al carrello</button>' +
-                            '</div>' +
-                        '</div>' +
-                    '</article>'
-                );
-            }).join("");
+        function apriChiudiCarrello() {
+            var p = document.getElementById("pannello-carrello");
+            if (p) p.classList.toggle("nascosto");
         }
 
-        function filtraProdotti(categoria, btn) {
-            document.querySelectorAll(".btn-filtro").forEach(function (b) {
-                b.classList.remove("attivo");
-            });
+        function filtra(cat, btn) {
+            var btns = document.querySelectorAll(".btn-filtro");
+            for (var i = 0; i < btns.length; i++) btns[i].classList.remove("attivo");
             if (btn) btn.classList.add("attivo");
 
-            if (categoria === "tutti") {
-                mostraProdotti(listaProdotti);
-            } else {
-                mostraProdotti(listaProdotti.filter(function (p) {
-                    return p.categoria === categoria;
-                }));
+            var cards = document.querySelectorAll(".card-prodotto");
+            for (var j = 0; j < cards.length; j++) {
+                var cCat = cards[j].getAttribute("data-categoria");
+                cards[j].style.display = (cat === "tutti" || cCat === cat) ? "flex" : "none";
             }
         }
 
-        function aggiungiAlCarrello(id) {
-            const prodotto = listaProdotti.find(function (p) { return p.id === id; });
-            if (!prodotto) return;
+        function aggiungiDalCard(btn) {
+            var card = btn.closest(".card-prodotto");
+            if (!card) return;
+            var nome = card.getAttribute("data-nome");
+            var prezzo = parseFloat(card.getAttribute("data-prezzo")) || 0;
 
-            const esistente = carrello.find(function (c) { return c.id === id; });
-            if (esistente) {
-                esistente.quantita += 1;
-            } else {
-                carrello.push({
-                    id: prodotto.id,
-                    nome: prodotto.nome,
-                    prezzo: Number(prodotto.prezzo) || 0,
-                    quantita: 1
-                });
+            var trovato = null;
+            for (var i = 0; i < carrello.length; i++) {
+                if (carrello[i].nome === nome) {
+                    trovato = carrello[i];
+                    break;
+                }
             }
-
-            aggiornaCarrello();
-            const pannello = document.getElementById("pannello-carrello");
-            if (pannello) pannello.classList.remove("nascosto");
+            if (trovato) {
+                trovato.qta += 1;
+            } else {
+                carrello.push({ nome: nome, prezzo: prezzo, qta: 1 });
+            }
+            disegnaCarrello();
+            var p = document.getElementById("pannello-carrello");
+            if (p) p.classList.remove("nascosto");
         }
 
-        function rimuoviDalCarrello(id) {
-            carrello = carrello.filter(function (c) { return c.id !== id; });
-            aggiornaCarrello();
+        function rimuoviVoce(idx) {
+            carrello.splice(idx, 1);
+            disegnaCarrello();
         }
 
-        function calcolaTotale() {
-            return carrello.reduce(function (somma, c) {
-                return somma + (c.prezzo * c.quantita);
-            }, 0);
-        }
+        function disegnaCarrello() {
+            var cnt = document.getElementById("conteggio-carrello");
+            var box = document.getElementById("elementi-carrello");
+            var totEl = document.getElementById("totale-carrello");
 
-        function aggiornaCarrello() {
-            const countEl = document.getElementById("conteggio-carrello");
-            const listEl = document.getElementById("elementi-carrello");
-            const totEl = document.getElementById("totale-carrello");
-
-            const totalePezzi = carrello.reduce(function (s, c) { return s + c.quantita; }, 0);
-            if (countEl) countEl.textContent = totalePezzi;
-
-            if (!listEl || !totEl) return;
+            var pezzi = 0;
+            var tot = 0;
+            for (var i = 0; i < carrello.length; i++) {
+                pezzi += carrello[i].qta;
+                tot += carrello[i].prezzo * carrello[i].qta;
+            }
+            if (cnt) cnt.textContent = pezzi;
+            if (totEl) totEl.textContent = fmt(tot);
+            if (!box) return;
 
             if (carrello.length === 0) {
-                listEl.innerHTML = '<p>Il carrello è vuoto. Tocca "Aggiungi al carrello" su un articolo per iniziare.</p>';
-                totEl.textContent = formattaEuro(0);
+                box.innerHTML = "<p>Il carrello e vuoto. Tocca Aggiungi al carrello su un articolo.</p>";
                 return;
             }
 
-            listEl.innerHTML = carrello.map(function (c) {
-                return (
-                    '<div class="riga-carrello">' +
-                        '<span>' + c.nome + ' (x' + c.quantita + ')</span>' +
-                        '<span>' + formattaEuro(c.prezzo * c.quantita) + '</span>' +
-                        '<button type="button" class="btn-rimuovi" onclick="rimuoviDalCarrello(' + c.id + ')">✕</button>' +
-                    '</div>'
-                );
-            }).join("");
-
-            totEl.textContent = formattaEuro(calcolaTotale());
+            var html = "";
+            for (var j = 0; j < carrello.length; j++) {
+                var item = carrello[j];
+                html += '<div class="riga-carrello">' +
+                    '<span>' + item.nome + ' (x' + item.qta + ')</span>' +
+                    '<span>' + fmt(item.prezzo * item.qta) + '</span>' +
+                    '<button type="button" class="btn-rimuovi" onclick="rimuoviVoce(' + j + ')">X</button>' +
+                    '</div>';
+            }
+            box.innerHTML = html;
         }
 
-        function toggleCarrello() {
-            const pannello = document.getElementById("pannello-carrello");
-            if (pannello) pannello.classList.toggle("nascosto");
-        }
-
-        function inviaOrdineWhatsApp() {
+        function mandaWhatsApp() {
             if (carrello.length === 0) {
-                alert("Aggiungi almeno un prodotto al carrello prima di inviare l'ordine.");
+                alert("Aggiungi almeno un prodotto al carrello.");
+                return;
+            }
+            var nEl = document.getElementById("nome-cliente");
+            var cEl = document.getElementById("consegna-cliente");
+            var nome = nEl ? nEl.value.trim() : "";
+            var cons = cEl ? cEl.value.trim() : "";
+            if (!nome || !cons) {
+                alert("Inserisci nome e modalita di ritiro o spedizione.");
                 return;
             }
 
-            const nomeEl = document.getElementById("nome-cliente");
-            const consEl = document.getElementById("consegna-cliente");
-            const nome = nomeEl ? nomeEl.value.trim() : "";
-            const consegna = consEl ? consEl.value.trim() :
+            var righe = "";
+            var tot = 0;
+            for (var i = 0; i < carrello.length; i++) {
+                var sub = carrello[i].prezzo * carrello[i].qta;
+                tot += sub;
+                righe += "- " + carrello[i].nome + " x" + carrello[i].qta + " (" + fmt(sub) + ")\n";
+            }
+
+            var msg = "Ciao Dream & Life! Ordine:\n\nCliente: " + nome + "\nConsegna/Ritiro: " + cons + "\n\nProdotti:\n" + righe + "\nTotale: " + fmt(tot);
+            window.open("https://wa.me/" + TEL_WA + "?text=" + encodeURIComponent(msg), "_blank");
+        }
+    </script>
+</body>
+</html>
