@@ -11,19 +11,24 @@
 </head>
 <body>
 
+    <div class="barra-superiore">
+        <button id="apri-carrello" type="button" class="btn-oro-pieno" onclick="apriCarrello()">
+            Carrello (<span id="conteggio-carrello">0</span>)
+        </button>
+    </div>
+
     <header class="hero">
         <span class="sottotitolo-oro">OGGETTISTICA PER LA CASA &amp; DETTAGLI</span>
         <h1>Dream &amp; Life</h1>
         <p class="descrizione-hero">Oggetti selezionati con cura, linee essenziali e atmosfera d'autore per ogni spazio.</p>
-        <button id="apri-carrello" type="button" class="btn-oro-pieno" onclick="apriChiudiCarrello()">
-            Carrello (<span id="conteggio-carrello">0</span>)
-        </button>
     </header>
 
-    <aside id="pannello-carrello" class="carrello nascosto">
+    <div id="overlay-carrello" class="overlay-carrello" onclick="chiudiCarrello()"></div>
+
+    <aside id="pannello-carrello" class="carrello-drawer" aria-label="Riepilogo carrello">
         <div class="carrello-header">
-            <h2>Il Tuo Carrello</h2>
-            <button type="button" class="btn-chiudi" onclick="apriChiudiCarrello()">X</button>
+            <h2>Riepilogo Carrello</h2>
+            <button type="button" class="btn-chiudi" onclick="chiudiCarrello()" aria-label="Chiudi carrello">X</button>
         </div>
 
         <div id="elementi-carrello">
@@ -129,9 +134,18 @@
             return "EUR " + Number(n || 0).toFixed(2).replace(".", ",");
         }
 
-        function apriChiudiCarrello() {
+        function apriCarrello() {
             var p = document.getElementById("pannello-carrello");
-            if (p) p.classList.toggle("nascosto");
+            var ov = document.getElementById("overlay-carrello");
+            if (p) p.classList.add("aperto");
+            if (ov) ov.classList.add("aperto");
+        }
+
+        function chiudiCarrello() {
+            var p = document.getElementById("pannello-carrello");
+            var ov = document.getElementById("overlay-carrello");
+            if (p) p.classList.remove("aperto");
+            if (ov) ov.classList.remove("aperto");
         }
 
         function getModalitaSelezionata() {
@@ -187,8 +201,7 @@
                 carrello.push({ nome: nome, prezzo: prezzo, qta: 1 });
             }
             disegnaCarrello();
-            var p = document.getElementById("pannello-carrello");
-            if (p) p.classList.remove("nascosto");
+            apriCarrello();
         }
 
         function rimuoviVoce(idx) {
@@ -219,10 +232,16 @@
             var html = "";
             for (var j = 0; j < carrello.length; j++) {
                 var item = carrello[j];
+                var sub = item.prezzo * item.qta;
                 html += '<div class="riga-carrello">' +
-                    '<span>' + item.nome + ' (x' + item.qta + ')</span>' +
-                    '<span>' + fmt(item.prezzo * item.qta) + '</span>' +
-                    '<button type="button" class="btn-rimuovi" onclick="rimuoviVoce(' + j + ')">X</button>' +
+                    '<div class="riga-carrello-top">' +
+                        '<span><strong>' + item.nome + '</strong></span>' +
+                        '<button type="button" class="btn-rimuovi" onclick="rimuoviVoce(' + j + ')">X</button>' +
+                    '</div>' +
+                    '<div class="riga-carrello-bottom">' +
+                        '<span>Qta: ' + item.qta + '</span>' +
+                        '<span>' + fmt(sub) + '</span>' +
+                    '</div>' +
                     '</div>';
             }
             box.innerHTML = html;
