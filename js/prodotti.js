@@ -1,4 +1,4 @@
-window.listaProdotti = [
+var listaProdotti = [
     {
         id: 1,
         nome: "Vaso Scultoreo Oro & Nero",
