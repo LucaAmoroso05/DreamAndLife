@@ -1,330 +1,390 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dream &amp; Life — Oggettistica per la Casa</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dream &amp; Life — Oggettistica per la casa | Area Admin</title>
+<meta name="description" content="Dream & Life: oggettistica per la casa, cucina e idee regalo. Catalogo gestibile dall'Area Admin, ordine completo via WhatsApp. Ottimizzato per PC, iPad e mobile.">
+<style>
+:root{--bg:#faf6f0;--card:#fff;--ink:#2b2118;--muted:#7a6a5c;--gold:#b8893b;--gold2:#d9b36a;--line:#e8ddd0;--ok:#1f7a4d;--bad:#b42318;--wa:#25D366;--wa-dark:#128C7E;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit}button{cursor:pointer;min-height:44px}
+img{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:30;background:#fffdf9;border-bottom:1px solid var(--line)}
+.bar{max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:.02em;white-space:nowrap}.logo span{color:var(--gold)}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a,nav button{color:var(--ink);text-decoration:none;background:none;border:1px solid transparent;padding:10px 14px;border-radius:999px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav button:hover{border-color:var(--line);background:#fff}
+.btn{background:var(--ink);color:#fff;border:0;padding:12px 20px;border-radius:999px}
+.btn-gold{background:var(--gold);color:#fff;border:0;padding:12px 20px;border-radius:999px}
+.btn-light{background:#fff;color:var(--ink);border:1px solid var(--line);padding:11px 16px;border-radius:999px}
+.btn-danger{background:#fff;color:var(--bad);border:1px solid #f0c9c5;padding:8px 12px;border-radius:999px;min-height:40px}
+.btn-wa{background:var(--wa);color:#fff;border:0;padding:14px 22px;border-radius:999px;font-weight:700;width:100%;font-size:17px;box-shadow:0 6px 20px rgba(37,211,102,.35)}
+.btn-wa:hover{background:var(--wa-dark)}
+.hero{max-width:1200px;margin:0 auto;padding:44px 20px 10px}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:0 0 12px}.hero p{color:var(--muted);font-size:clamp(16px,2vw,18px);max-width:680px;line-height:1.55}
+.badge{display:inline-block;background:#f3e8d3;color:#7c5a1e;padding:6px 12px;border-radius:999px;font-size:13px;margin-bottom:14px}
+main{max-width:1200px;margin:0 auto;padding:20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;min-height:44px}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{flex:1;min-width:180px;padding:12px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:210px;object-fit:cover;background:#eee}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{align-self:flex-start;background:#f6efe3;padding:4px 10px;border-radius:999px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.card h3{margin:0;font-size:20px}.card p{margin:0;color:var(--muted);line-height:1.5;flex:1}
+.price{font-size:20px;font-weight:700}
+section.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:22px 0}
+.hidden{display:none!important}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=url],input[type=tel],select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+textarea{min-height:84px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
+.stat{background:#faf6f0;border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:26px;display:block}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.2);max-width:92vw;text-align:center}
+footer{max-width:1200px;margin:0 auto;padding:28px 20px 110px;color:var(--muted);line-height:1.6}
+code{background:#f3ece1;padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+.steps li{margin:8px 0;line-height:1.55;color:var(--muted)}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;gap:6px}.qty button{width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;line-height:1}
+.notice{background:#fff8e6;border:1px solid #ecd9a0;border-radius:12px;padding:14px 16px;line-height:1.55}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:55;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;border:0;box-shadow:0 10px 28px rgba(0,0,0,.25);font-size:28px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.wa-float span{font-size:13px;position:absolute;right:70px;background:#fff;color:var(--ink);padding:8px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.12);border:1px solid var(--line)}
+.order-summary{background:#f7fdf8;border:1px solid #cfe8d3;border-radius:12px;padding:16px;line-height:1.6;white-space:pre-wrap;font-size:15px}
+.req{color:var(--bad)}
+/* iPad / Tablet: 701px - 1024px */
+@media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}.bar,main,.hero{padding-left:18px;padding-right:18px}.card img{height:200px}}
+/* iPad portrait + tablet piccoli + mobile grande */
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}nav{gap:6px}.hero{padding-top:30px}}
+@media(max-width:700px){.formgrid,.checkout-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero h1{font-size:32px}.bar{flex-direction:column;align-items:flex-start}nav{width:100%}nav a,nav button{flex:1;justify-content:center;text-align:center}.card img{height:220px}.filters{flex-direction:column;align-items:stretch}.filters .search,.filters select{width:100%}.wa-float span{display:none}section.panel{padding:16px}}
+@media(max-width:380px){.grid{gap:12px}main{padding:12px}.btn-wa{font-size:16px;padding:13px 14px}}
+</style>
 </head>
 <body>
+<header><div class="bar">
+<div class="logo">Dream <span>&amp;</span> Life</div>
+<nav>
+<a href="#catalogo">Catalogo</a><a href="#info">Info</a>
+<button type="button" onclick="toggleCart()">🛒 Carrello (<span id="cart-count">0</span>)</button>
+<button type="button" class="btn-gold" onclick="showView('admin')">Area Admin</button>
+</nav></div></header>
 
-    <div class="barra-superiore">
-        <button id="apri-carrello" type="button" class="btn-oro-pieno" onclick="apriCarrello()">
-            Carrello (<span id="conteggio-carrello">0</span>)
-        </button>
-    </div>
+<div id="view-shop">
+<div class="hero">
+<span class="badge">Negozio di oggettistica per la casa • PC, iPad e Mobile</span>
+<h1>Cose belle per la casa,<br>scelte con cura.</h1>
+<p>Vasi, cucina e idee regalo. Ordina dal catalogo e invia il resoconto completo su WhatsApp in un click: prodotti, quantità, totale, i tuoi dati e la consegna arrivano tutti al negozio.</p>
+</div>
+<main id="catalogo">
+<div class="filters">
+<button class="chip active" data-filter="tutti" onclick="setFilter('tutti',this)">Tutti</button>
+<button class="chip" data-filter="casa" onclick="setFilter('casa',this)">Casa</button>
+<button class="chip" data-filter="cucina" onclick="setFilter('cucina',this)">Cucina</button>
+<button class="chip" data-filter="regali" onclick="setFilter('regali',this)">Regali</button>
+<input class="search" id="search" type="text" placeholder="Cerca un prodotto…" oninput="renderShop()">
+<select id="sort" onchange="renderShop()" style="padding:11px;border:1px solid var(--line);border-radius:999px;background:#fff;min-height:44px">
+<option value="">Ordina: consigliati</option>
+<option value="prezzo-asc">Prezzo crescente</option>
+<option value="prezzo-desc">Prezzo decrescente</option>
+<option value="nome">Nome A–Z</option>
+</select>
+</div>
+<div id="catalogo-prodotti" class="grid"></div>
 
-    <header class="hero">
-        <span class="sottotitolo-oro">OGGETTISTICA PER LA CASA &amp; DETTAGLI</span>
-        <h1>Dream &amp; Life</h1>
-        <p class="descrizione-hero">Oggetti selezionati con cura, linee essenziali e atmosfera d'autore per ogni spazio.</p>
-    </header>
+<section class="panel hidden" id="cart-panel">
+<h2>🛒 Il tuo carrello</h2>
+<div id="cart-items"></div>
+<p style="font-size:18px"><strong>Totale provvisorio: <span id="cart-total">EUR 0,00</span></strong> <span style="color:var(--muted);font-size:14px">(<span id="cart-qty">0</span> articoli)</span></p>
 
-    <div id="overlay-carrello" class="overlay-carrello" onclick="chiudiCarrello()"></div>
+<h3 style="margin-top:26px">I tuoi dati per l'ordine <span style="color:var(--muted);font-size:14px;font-weight:normal">— finiranno nel resoconto WhatsApp</span></h3>
+<div class="checkout-grid">
+<div><label>Nome e cognome <span class="req">*</span></label><input type="text" id="co-nome" placeholder="Es. Maria Rossi" autocomplete="name"></div>
+<div><label>Telefono / WhatsApp <span class="req">*</span></label><input type="tel" id="co-telefono" placeholder="Es. 333 1234567" autocomplete="tel"></div>
+<div><label>Email (facoltativa)</label><input type="email" id="co-email" placeholder="nome@email.it" autocomplete="email"></div>
+<div><label>Consegna <span class="req">*</span></label><select id="co-consegna" onchange="toggleAddress()"><option value="Ritiro in negozio">Ritiro in negozio</option><option value="Consegna a domicilio">Consegna a domicilio</option></select></div>
+</div>
+<div id="address-box" class="hidden">
+<div class="checkout-grid">
+<div><label>Indirizzo e numero civico</label><input type="text" id="co-indirizzo" placeholder="Via Roma 10" autocomplete="street-address"></div>
+<div><label>Città</label><input type="text" id="co-citta" placeholder="Es. Napoli" autocomplete="address-level2"></div>
+<div><label>CAP</label><input type="text" id="co-cap" placeholder="80100" autocomplete="postal-code"></div>
+<div><label>Pagamento preferito</label><select id="co-pagamento"><option>Contanti alla consegna / al ritiro</option><option>Carta</option><option>Bonifico</option><option>Da concordare su WhatsApp</option></select></div>
+</div>
+</div>
+<div id="pickup-pay"><label>Pagamento preferito</label><select id="co-pagamento-ritiro"><option>Contanti al ritiro</option><option>Carta al ritiro</option><option>Bonifico</option><option>Da concordare su WhatsApp</option></select></div>
+<label>Note per il negozio (facoltative)</label>
+<textarea id="co-note" placeholder="Es. confezione regalo, orario preferito per la consegna, colore alternativo…"></textarea>
 
-    <aside id="pannello-carrello" class="carrello-drawer" aria-label="Riepilogo carrello">
-        <div class="carrello-header">
-            <h2>Riepilogo Carrello</h2>
-            <button type="button" class="btn-chiudi" onclick="chiudiCarrello()" aria-label="Chiudi carrello">X</button>
-        </div>
+<h3 style="margin-top:22px">Anteprima resoconto WhatsApp</h3>
+<div class="order-summary" id="order-preview">Aggiungi prodotti al carrello e compila nome e telefono: qui vedrai in anteprima il messaggio completo che verrà inviato.</div>
+<p style="color:var(--muted);line-height:1.55">Premendo il pulsante verde si apre WhatsApp con il resoconto già scritto: numero ordine, data e ora, i tuoi dati, elenco prodotti con quantità e prezzi, totale, consegna, pagamento e note. Devi solo premere Invia nell'app.</p>
+<p><button class="btn-wa" type="button" onclick="orderWhatsApp()">💬 Invia ordine completo su WhatsApp</button></p>
+<p><button class="btn-light" type="button" onclick="updatePreview()">Aggiorna anteprima</button>
+<button class="btn-light" type="button" onclick="clearCart()">Svuota carrello</button></p>
+<p id="cart-msg" style="color:var(--bad)"></p>
+</section>
 
-        <div id="elementi-carrello">
-            <p>Il carrello e vuoto. Tocca Aggiungi al carrello su un articolo.</p>
-        </div>
+<section class="panel" id="info">
+<h2>Come funziona per chi gestisce il negozio</h2>
+<ol class="steps">
+<li>Entra in <strong>Area Admin</strong> con email e password.</li>
+<li>Aggiungi o modifica un prodotto: nome, prezzo, categoria, descrizione e foto.</li>
+<li>Salva: il prodotto compare subito nella vetrina, senza modificare il codice.</li>
+<li>Il cliente ordina e ricevi su WhatsApp il <strong>resoconto completo</strong> dell'ordine.</li>
+</ol>
+<p><button class="btn-light" type="button" onclick="contactWhatsApp()">💬 Scrivici su WhatsApp per informazioni</button></p>
+</section>
+</main></div>
 
-        <div class="dati-cliente">
-            <label for="nome-cliente">Nome e cognome *</label>
-            <input type="text" id="nome-cliente" placeholder="Es. Giulia Rossi">
-
-            <label>Modalita di consegna *</label>
-            <div class="scelta-consegna">
-                <label class="opzione-radio">
-                    <input type="radio" name="tipo-consegna" value="negozio" checked onchange="aggiornaCampoIndirizzo()">
-                    <span>Ritiro in negozio</span>
-                </label>
-                <label class="opzione-radio">
-                    <input type="radio" name="tipo-consegna" value="indirizzo" onchange="aggiornaCampoIndirizzo()">
-                    <span>Indirizzo di spedizione</span>
-                </label>
-            </div>
-
-            <div id="blocco-indirizzo" class="nascosto">
-                <div class="campo-gruppo">
-                    <label for="via-civico">Via / Piazza e numero civico *</label>
-                    <input type="text" id="via-civico" placeholder="Es. Via Roma 12">
-                </div>
-
-                <div class="riga-campi-doppi">
-                    <div class="campo-gruppo">
-                        <label for="cap-cliente">CAP *</label>
-                        <input type="text" id="cap-cliente" inputmode="numeric" maxlength="5" placeholder="Es. 80046">
-                    </div>
-                    <div class="campo-gruppo">
-                        <label for="provincia-cliente">Provincia *</label>
-                        <input type="text" id="provincia-cliente" maxlength="2" placeholder="Es. NA">
-                    </div>
-                </div>
-
-                <div class="campo-gruppo">
-                    <label for="citta-cliente">Citta / Comune *</label>
-                    <input type="text" id="citta-cliente" placeholder="Es. San Giorgio a Cremano">
-                </div>
-
-                <div class="campo-gruppo">
-                    <label for="note-spedizione">Citofono / Scala / Note corriere</label>
-                    <input type="text" id="note-spedizione" placeholder="Es. Scala B, citofono Rossi">
-                </div>
-            </div>
-        </div>
-
-        <p class="totale-carrello">Totale: <strong id="totale-carrello">EUR 0,00</strong></p>
-        <button type="button" class="btn-whatsapp" onclick="mandaWhatsApp()">Invia Ordine su WhatsApp</button>
-    </aside>
-
-    <nav class="filtri">
-        <button type="button" class="btn-filtro attivo" onclick="filtra('tutti', this)">Tutti</button>
-        <button type="button" class="btn-filtro" onclick="filtra('casa', this)">Oggettistica Casa</button>
-        <button type="button" class="btn-filtro" onclick="filtra('cucina', this)">Cucina</button>
-        <button type="button" class="btn-filtro" onclick="filtra('regali', this)">Idee Regalo</button>
-    </nav>
-
-    <main id="catalogo-prodotti" class="griglia-prodotti">
-        <article class="card-prodotto" data-categoria="casa" data-nome="Vaso Scultoreo Oro e Nero" data-prezzo="35.00">
-            <div class="box-immagine-prodotto">
-                <img src="https://picsum.photos/seed/dreamlife1/600/400" alt="Vaso Scultoreo Oro e Nero" style="width:100%;height:100%;object-fit:cover;">
-            </div>
-            <div class="card-info">
-                <div>
-                    <span class="categoria-tag">casa</span>
-                    <h3>Vaso Scultoreo Oro e Nero</h3>
-                    <p>Vaso decorativo con linee eleganti e finitura satinata.</p>
-                </div>
-                <div>
-                    <div class="prezzo">EUR 35,00</div>
-                    <button type="button" class="btn-aggiungi" onclick="aggiungiDalCard(this)">Aggiungi al carrello</button>
-                </div>
-            </div>
-        </article>
-
-        <article class="card-prodotto" data-categoria="cucina" data-nome="Servizio Tazzine da Caffe" data-prezzo="24.00">
-            <div class="box-immagine-prodotto">
-                <img src="https://picsum.photos/seed/dreamlife2/600/400" alt="Servizio Tazzine da Caffe" style="width:100%;height:100%;object-fit:cover;">
-            </div>
-            <div class="card-info">
-                <div>
-                    <span class="categoria-tag">cucina</span>
-                    <h3>Servizio Tazzine da Caffe</h3>
-                    <p>Set raffinato per la tavola di tutti i giorni o per ospiti.</p>
-                </div>
-                <div>
-                    <div class="prezzo">EUR 24,00</div>
-                    <button type="button" class="btn-aggiungi" onclick="aggiungiDalCard(this)">Aggiungi al carrello</button>
-                </div>
-            </div>
-        </article>
-
-        <article class="card-prodotto" data-categoria="regali" data-nome="Candela Profumata Ambra" data-prezzo="18.50">
-            <div class="box-immagine-prodotto">
-                <img src="https://picsum.photos/seed/dreamlife3/600/400" alt="Candela Profumata Ambra" style="width:100%;height:100%;object-fit:cover;">
-            </div>
-            <div class="card-info">
-                <div>
-                    <span class="categoria-tag">regali</span>
-                    <h3>Candela Profumata Ambra</h3>
-                    <p>Fragranza avvolgente in contenitore elegante, ideale come dono.</p>
-                </div>
-                <div>
-                    <div class="prezzo">EUR 18,50</div>
-                    <button type="button" class="btn-aggiungi" onclick="aggiungiDalCard(this)">Aggiungi al carrello</button>
-                </div>
-            </div>
-        </article>
-    </main>
-
-    <footer>
-        <p class="footer-brand">Dream &amp; Life</p>
-        <p>Ordini diretti e assistenza dedicata su WhatsApp</p>
-    </footer>
-
-    <script>
-        var TEL_WA = "393923805957";
-        var carrello = [];
-
-        function fmt(n) {
-            return "EUR " + Number(n || 0).toFixed(2).replace(".", ",");
-        }
-
-        function apriCarrello() {
-            var p = document.getElementById("pannello-carrello");
-            var ov = document.getElementById("overlay-carrello");
-            if (p) p.classList.add("aperto");
-            if (ov) ov.classList.add("aperto");
-        }
-
-        function chiudiCarrello() {
-            var p = document.getElementById("pannello-carrello");
-            var ov = document.getElementById("overlay-carrello");
-            if (p) p.classList.remove("aperto");
-            if (ov) ov.classList.remove("aperto");
-        }
-
-        function getModalitaSelezionata() {
-            var radios = document.getElementsByName("tipo-consegna");
-            for (var i = 0; i < radios.length; i++) {
-                if (radios[i].checked) return radios[i].value;
-            }
-            return "negozio";
-        }
-
-        function svuotaCampiSpedizione() {
-            var ids = ["via-civico", "cap-cliente", "provincia-cliente", "citta-cliente", "note-spedizione"];
-            for (var i = 0; i < ids.length; i++) {
-                var el = document.getElementById(ids[i]);
-                if (el) el.value = "";
-            }
-        }
-
-        function aggiornaCampoIndirizzo() {
-            var blocco = document.getElementById("blocco-indirizzo");
-            var viaEl = document.getElementById("via-civico");
-            if (!blocco) return;
-
-            if (getModalitaSelezionata() === "indirizzo") {
-                blocco.classList.remove("nascosto");
-                if (viaEl) viaEl.focus();
-            } else {
-                blocco.classList.add("nascosto");
-                svuotaCampiSpedizione();
-            }
-        }
-
-        function filtra(cat, btn) {
-            var btns = document.querySelectorAll(".btn-filtro");
-            for (var i = 0; i < btns.length; i++) btns[i].classList.remove("attivo");
-            if (btn) btn.classList.add("attivo");
-
-            var cards = document.querySelectorAll(".card-prodotto");
-            for (var j = 0; j < cards.length; j++) {
-                var cCat = cards[j].getAttribute("data-categoria");
-                cards[j].style.display = (cat === "tutti" || cCat === cat) ? "flex" : "none";
-            }
-        }
-
-        function aggiungiDalCard(btn) {
-            var card = btn.closest(".card-prodotto");
-            if (!card) return;
-            var nome = card.getAttribute("data-nome");
-            var prezzo = parseFloat(card.getAttribute("data-prezzo")) || 0;
-
-            var trovato = null;
-            for (var i = 0; i < carrello.length; i++) {
-                if (carrello[i].nome === nome) {
-                    trovato = carrello[i];
-                    break;
-                }
-            }
-            if (trovato) {
-                trovato.qta += 1;
-            } else {
-                carrello.push({ nome: nome, prezzo: prezzo, qta: 1 });
-            }
-            disegnaCarrello();
-            apriCarrello();
-        }
-
-        function rimuoviVoce(idx) {
-            carrello.splice(idx, 1);
-            disegnaCarrello();
-        }
-
-        function disegnaCarrello() {
-            var cnt = document.getElementById("conteggio-carrello");
-            var box = document.getElementById("elementi-carrello");
-            var totEl = document.getElementById("totale-carrello");
-
-            var pezzi = 0;
-            var tot = 0;
-            for (var i = 0; i < carrello.length; i++) {
-                pezzi += carrello[i].qta;
-                tot += carrello[i].prezzo * carrello[i].qta;
-            }
-            if (cnt) cnt.textContent = pezzi;
-            if (totEl) totEl.textContent = fmt(tot);
-            if (!box) return;
-
-            if (carrello.length === 0) {
-                box.innerHTML = "<p>Il carrello e vuoto. Tocca Aggiungi al carrello su un articolo.</p>";
-                return;
-            }
-
-            var html = "";
-            for (var j = 0; j < carrello.length; j++) {
-                var item = carrello[j];
-                var sub = item.prezzo * item.qta;
-                html += '<div class="riga-carrello">' +
-                    '<div class="riga-carrello-top">' +
-                        '<span><strong>' + item.nome + '</strong></span>' +
-                        '<button type="button" class="btn-rimuovi" onclick="rimuoviVoce(' + j + ')">X</button>' +
-                    '</div>' +
-                    '<div class="riga-carrello-bottom">' +
-                        '<span>Qta: ' + item.qta + '</span>' +
-                        '<span>' + fmt(sub) + '</span>' +
-                    '</div>' +
-                    '</div>';
-            }
-            box.innerHTML = html;
-        }
-
-        function mandaWhatsApp() {
-            if (carrello.length === 0) {
-                alert("Aggiungi almeno un prodotto al carrello.");
-                return;
-            }
-
-            var nEl = document.getElementById("nome-cliente");
-            var nome = nEl ? nEl.value.trim() : "";
-            if (!nome) {
-                alert("Inserisci nome e cognome.");
-                return;
-            }
-
-            var modalita = getModalitaSelezionata();
-            var consegnaTesto = "Ritiro in negozio";
-
-            if (modalita === "indirizzo") {
-                var via = (document.getElementById("via-civico") || { value: "" }).value.trim();
-                var cap = (document.getElementById("cap-cliente") || { value: "" }).value.trim();
-                var prov = (document.getElementById("provincia-cliente") || { value: "" }).value.trim().toUpperCase();
-                var citta = (document.getElementById("citta-cliente") || { value: "" }).value.trim();
-                var note = (document.getElementById("note-spedizione") || { value: "" }).value.trim();
-
-                if (!via || !cap || !citta || !prov) {
-                    alert("Compila via/civico, CAP, citta e provincia per la spedizione.");
-                    return;
-                }
-
-                consegnaTesto = "Spedizione a:\n" +
-                    "Indirizzo: " + via + "\n" +
-                    "CAP: " + cap + " - Citta: " + citta + " (" + prov + ")";
-                if (note) {
-                    consegnaTesto += "\nNote: " + note;
-                }
-            }
-
-            var righe = "";
-            var tot = 0;
-            for (var i = 0; i < carrello.length; i++) {
-                var sub = carrello[i].prezzo * carrello[i].qta;
-                tot += sub;
-                righe += "- " + carrello[i].nome + " x" + carrello[i].qta + " (" + fmt(sub) + ")\n";
-            }
-
-            var msg = "Ciao Dream & Life! Ordine:\n\nCliente: " + nome + "\n" + consegnaTesto + "\n\nProdotti:\n" + righe + "\nTotale: " + fmt(tot);
-            window.open("https://wa.me/" + TEL_WA + "?text=" + encodeURIComponent(msg), "_blank");
-        }
-    </script>
-</body>
-</html>
+<div id="view-admin" class="hidden">
+<main>
+<p><button class="btn-light" type="button" onclick="showView('shop')">← Torna alla vetrina</button></p>
+<section class="panel" id="admin-login">
+<h2>Area Admin — Accesso</h2>
+<p style="color:var(--muted);line-height:1.55">In <strong>modalità demo</strong> (questa anteprima, senza Supabase collegato) usa:<br>
+<code>admin@dreamandlife.local</code> / <code>admin123</code><br>
+In produzione l'accesso vero è quello creato in Supabase → Authentication → Users. Cambia sempre la password demo.</p>
+<div class="notice"><strong>Credenziali Supabase:</strong> non possono essere create o inventate da questa pagina. Il progetto Supabase va creato con il tuo account su supabase.com: solo così ottieni Project URL e chiave <em>anon public</em> reali e sicure. Segui i passi qui sotto — ci vogliono circa 10 minuti, una sola volta.</div>
+<label>Email</label><input type="email" id="login-email" autocomplete="username">
+<label>Password</label><input type="password" id="login-pass" autocomplete="current-password">
+<p><button class="btn" type="button" onclick="doLogin()">Entra</button></p>
+<p id="login-msg" style="color:var(--bad)"></p>
+</section>
+<section class="panel hidden" id="admin-panel">
+<h2>Gestione prodotti</h2>
+<p style="color:var(--muted)">Sei loggato come Admin. Le modifiche in demo vengono salvate solo in questo browser (localStorage). Con Supabase collegato vengono salvate nel database e le vedono tutti.</p>
+<p><button class="btn-light" type="button" onclick="doLogout()">Esci</button>
+<button class="btn-light" type="button" onclick="exportJSON()">Esporta catalogo (JSON)</button>
+<button class="btn-light" type="button" onclick="resetDemo()">Ripristina prodotti di esempio</button></p>
+<div class="stats">
+<div class="stat"><span>Prodotti totali</span><b id="st-tot">0</b></div>
+<div class="stat"><span>Visibili in vetrina</span><b id="st-att">0</b></div>
+<div class="stat"><span>Valore catalogo</span><b id="st-val">EUR 0,00</b></div>
+</div>
+<h3 id="form-title">Aggiungi un prodotto</h3>
+<input type="hidden" id="f-id">
+<div class="formgrid">
+<div><label>Nome *</label><input type="text" id="f-nome" placeholder="Es. Vaso in ceramica"></div>
+<div><label>Categoria *</label><select id="f-categoria"><option value="casa">Casa</option><option value="cucina">Cucina</option><option value="regali">Regali</option></select></div>
+<div><label>Prezzo (EUR) *</label><input type="number" id="f-prezzo" min="0" step="0.01" placeholder="19.90"></div>
+<div><label>URL foto</label><input type="url" id="f-foto" placeholder="https://…" oninput="previewFoto()"></div>
+</div>
+<label>Descrizione</label><textarea id="f-descrizione" placeholder="Due righe sul prodotto…"></textarea>
+<label><input type="checkbox" id="f-attivo" checked style="width:auto"> Visibile in vetrina (attivo)</label>
+<p><img id="f-preview" alt="" style="max-width:220px;border-radius:12px;display:none"></p>
+<p><button class="btn-gold" type="button" onclick="saveProduct()">Salva prodotto</button>
+<button class="btn-light" type="button" onclick="clearForm()">Annulla / Nuovo</button></p>
+<p id="form-msg"></p>
+<h3>Catalogo attuale</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Prodotto</th><th>Categoria</th><th>Prezzo</th><th>Visibile</th><th>Azioni</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
+</section>
+<section class="panel">
+<h2>Metterlo online — passo passo (GitHub + Vercel + Supabase + WhatsApp)</h2>
+<ol class="steps">
+<li><strong>Supabase:</strong> vai su supabase.com, crea un account e un nuovo progetto gratuito. Aspetta che sia pronto.</li>
+<li><strong>Database:</strong> in Supabase → SQL Editor → New query: incolla tutto il file <code>supabase-setup.sql</code> (è insieme a questa pagina) e premi Run.</li>
+<li><strong>Admin:</strong> in Supabase → Authentication → Users → Add user: crea l'utente Admin con email e password vere. Sono queste le tue credenziali Admin in produzione.</li>
+<li><strong>Chiavi:</strong> in Supabase → Settings → API: copia <em>Project URL</em> e chiave <em>anon public</em> (mai la <em>service_role</em>) e incollale in fondo a questa pagina nelle variabili <code>SUPABASE_URL</code> e <code>SUPABASE_ANON_KEY</code>.</li>
+<li><strong>WhatsApp:</strong> sempre in fondo a questa pagina, imposta <code>WHATSAPP_NUMBER</code> con il numero del negozio in formato internazionale senza + e senza spazi, es. <code>393331234567</code>. Da quel momento pulsante verde, pulsante flottante e resoconto ordine puntano a quel numero.</li>
+<li><strong>GitHub:</strong> carica / sostituisci i file nella root del repository <code>sculpto3d/DreamAndLife</code> e fai commit + push.</li>
+<li><strong>Vercel:</strong> se il repo è già collegato, Vercel ripubblica da solo dopo il push. Controlla in Vercel → Deployments che l'ultimo deployment sia “Ready”, poi apri l'URL del sito.</li>
+<li><strong>Prova finale:</strong> apri il sito da PC, iPad e telefono, aggiungi un prodotto, compila nome e telefono e premi “Invia ordine completo su WhatsApp”: deve aprirsi WhatsApp con il resoconto già scritto.</li>
+</ol>
+<div class="notice"><strong>Responsive:</strong> questa versione è ottimizzata per PC (3 colonne), iPad/tablet (2 colonne, fino a 1024px) e mobile (1 colonna, pulsanti grandi e form a colonna singola). <strong>WhatsApp:</strong> il resoconto include numero ordine, data/ora, nome, telefono, email, prodotti con quantità e prezzi, totale, consegna/indirizzo, pagamento e note.</div>
+</section>
+</main></div>
+<footer>
+<strong>Dream &amp; Life</strong> — sito vetrina responsive (PC / iPad / mobile) con catalogo dinamico, carrello, resoconto ordine completo via WhatsApp e Area Admin con ruoli Utente/Admin.<br>
+Tecnologie: HTML, CSS, JavaScript, Supabase (database + autenticazione), GitHub, Vercel.<br>
+Repository: https://github.com/sculpto3d/DreamAndLife.git
+</footer>
+<a class="wa-float" id="wa-float" href="#" onclick="contactWhatsApp();return false;" aria-label="Contattaci su WhatsApp">💬<span>Scrivici su WhatsApp</span></a>
+<div id="toast" class="toast hidden"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== CONFIG — da compilare per la produzione ===== */
+var SUPABASE_URL = "";       // es. https://TUO-PROGETTO.supabase.co
+var SUPABASE_ANON_KEY = "";  // chiave "anon public" di Supabase
+var WHATSAPP_NUMBER = "";    // numero negozio, formato internazionale senza + e senza spazi, es. 393331234567
+var DEMO_EMAIL = "admin@dreamandlife.local";
+var DEMO_PASSWORD = "admin123";
+var supabaseClient = null;
+if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
+  try { supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch(e){ supabaseClient = null; }
+}
+var DEFAULT_PRODUCTS = [
+ {id:1,nome:"Vaso Scultoreo Oro e Nero",categoria:"casa",prezzo:35.00,foto:"https://picsum.photos/seed/dreamlife1/600/400",descrizione:"Vaso decorativo con linee eleganti e finitura satinata.",attivo:true},
+ {id:2,nome:"Servizio Tazzine da Caffe",categoria:"cucina",prezzo:24.00,foto:"https://picsum.photos/seed/dreamlife2/600/400",descrizione:"Set raffinato per la tavola di tutti i giorni o per ospiti.",attivo:true},
+ {id:3,nome:"Candela Profumata Ambra",categoria:"regali",prezzo:18.50,foto:"https://picsum.photos/seed/dreamlife3/600/400",descrizione:"Fragranza avvolgente in contenitore elegante, ideale come dono.",attivo:true}
+];
+var KEY="dreamlife_prodotti_v2", CARTKEY="dreamlife_carrello_v2";
+var products = loadProducts();
+var cart = loadCart();
+var currentFilter="tutti", isAdmin = sessionStorage.getItem("dreamlife_admin")==="1";
+function loadProducts(){ try{var s=localStorage.getItem(KEY); if(s){var l=JSON.parse(s); if(Array.isArray(l)) return l;}}catch(e){} return DEFAULT_PRODUCTS.slice(); }
+function saveProducts(){ try{localStorage.setItem(KEY,JSON.stringify(products));}catch(e){} }
+function loadCart(){ try{var s=localStorage.getItem(CARTKEY); if(s) return JSON.parse(s)||[];}catch(e){} return []; }
+function saveCart(){ try{localStorage.setItem(CARTKEY,JSON.stringify(cart));}catch(e){} renderCart(); }
+function fmt(n){ return "EUR " + Number(n||0).toFixed(2).replace(".",","); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.remove("hidden"); setTimeout(function(){t.classList.add("hidden");},2800); }
+function val(id){ var el=document.getElementById(id); return el ? el.value.trim() : ""; }
+</script>
+<script>
+/* ===== VETRINA ===== */
+function setFilter(f,el){ currentFilter=f; document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("active",c.dataset.filter===f);}); renderShop(); }
+function renderShop(){
+  var q=(document.getElementById("search").value||"").toLowerCase();
+  var sort=document.getElementById("sort").value;
+  var list=products.filter(function(p){ return p.attivo!==false && (currentFilter==="tutti"||p.categoria===currentFilter) && (p.nome+" "+(p.descrizione||"")).toLowerCase().includes(q); });
+  if(sort==="prezzo-asc") list.sort(function(a,b){return a.prezzo-b.prezzo;});
+  if(sort==="prezzo-desc") list.sort(function(a,b){return b.prezzo-a.prezzo;});
+  if(sort==="nome") list.sort(function(a,b){return a.nome.localeCompare(b.nome);});
+  var box=document.getElementById("catalogo-prodotti");
+  if(!list.length){ box.innerHTML="<p>Nessun prodotto in questa categoria. L'Admin può aggiungerne dall'Area Admin.</p>"; return; }
+  box.innerHTML=list.map(function(p){
+    return '<article class="card"><img src="'+esc(p.foto||"https://picsum.photos/seed/dreamlife/600/400")+'" alt="'+esc(p.nome)+'" loading="lazy"><div class="card-body"><span class="tag">'+esc(p.categoria)+'</span><h3>'+esc(p.nome)+'</h3><p>'+esc(p.descrizione||"")+'</p><div class="price">'+fmt(p.prezzo)+'</div><button class="btn-gold" type="button" onclick="addToCart('+Number(p.id)+')">Aggiungi al carrello</button></div></article>';
+  }).join("");
+}
+/* ===== CARRELLO + WHATSAPP ===== */
+function addToCart(id){ var p=products.find(function(x){return Number(x.id)===Number(id);}); if(!p) return; var it=cart.find(function(x){return Number(x.id)===Number(id);}); if(it) it.qty++; else cart.push({id:p.id,nome:p.nome,prezzo:p.prezzo,qty:1}); saveCart(); toast("Aggiunto al carrello: "+p.nome); var panel=document.getElementById("cart-panel"); if(panel.classList.contains("hidden")) toggleCart(); }
+function changeQty(id,d){ var it=cart.find(function(x){return Number(x.id)===Number(id);}); if(!it) return; it.qty+=d; if(it.qty<=0) cart=cart.filter(function(i){return Number(i.id)!==Number(id);}); saveCart(); }
+function renderCart(){
+  var countEl=document.getElementById("cart-count"); if(countEl) countEl.textContent=cart.reduce(function(s,i){return s+i.qty;},0);
+  var qtyEl=document.getElementById("cart-qty"); if(qtyEl) qtyEl.textContent=cart.reduce(function(s,i){return s+i.qty;},0);
+  var box=document.getElementById("cart-items"); if(!box) return; var tot=0;
+  if(!cart.length){ box.innerHTML="<p>Il carrello è vuoto. Aggiungi un prodotto dal catalogo.</p>"; }
+  else box.innerHTML=cart.map(function(i){ tot+=i.prezzo*i.qty; return '<div class="cart-item"><span><strong>'+esc(i.nome)+'</strong><br><span style="color:var(--muted)">'+fmt(i.prezzo)+' cad.</span></span><span class="qty"><button type="button" onclick="changeQty('+Number(i.id)+',-1)" aria-label="Diminuisci">−</button><strong>'+i.qty+'</strong><button type="button" onclick="changeQty('+Number(i.id)+',1)" aria-label="Aumenta">+</button></span><span><strong>'+fmt(i.prezzo*i.qty)+'</strong> <button class="btn-danger" type="button" onclick="removeFromCart('+Number(i.id)+')">Rimuovi</button></span></div>'; }).join("");
+  var totEl=document.getElementById("cart-total"); if(totEl) totEl.textContent=fmt(cart.reduce(function(s,i){return s+i.prezzo*i.qty;},0));
+  updatePreview();
+}
+function removeFromCart(id){ cart=cart.filter(function(i){return Number(i.id)!==Number(id);}); saveCart(); }
+function clearCart(){ cart=[]; saveCart(); toast("Carrello svuotato."); }
+function toggleCart(){ var p=document.getElementById("cart-panel"); p.classList.toggle("hidden"); if(!p.classList.contains("hidden")) p.scrollIntoView({behavior:"smooth"}); }
+function toggleAddress(){ var isDom=val("co-consegna")==="Consegna a domicilio"; document.getElementById("address-box").classList.toggle("hidden",!isDom); document.getElementById("pickup-pay").classList.toggle("hidden",isDom); updatePreview(); }
+function buildOrderData(){
+  var now=new Date();
+  var code="DL-"+now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"-"+String(now.getTime()).slice(-4);
+  var consegna=val("co-consegna")||"Ritiro in negozio";
+  var pagamento=consegna==="Consegna a domicilio" ? val("co-pagamento") : val("co-pagamento-ritiro");
+  return {code:code, data:now.toLocaleString("it-IT"), nome:val("co-nome"), telefono:val("co-telefono"), email:val("co-email"), consegna:consegna, indirizzo:val("co-indirizzo"), citta:val("co-citta"), cap:val("co-cap"), pagamento:pagamento||"Da concordare su WhatsApp", note:val("co-note"), tot:cart.reduce(function(s,i){return s+i.prezzo*i.qty;},0), qty:cart.reduce(function(s,i){return s+i.qty;},0)};
+}
+function buildWhatsAppMessage(){
+  var o=buildOrderData();
+  var lines=[];
+  lines.push("🛍️ *NUOVO ORDINE — Dream & Life*");
+  lines.push("🧾 Ordine: "+o.code);
+  lines.push("📅 Data: "+o.data);
+  lines.push("");
+  lines.push("👤 *Cliente*");
+  lines.push("Nome: "+(o.nome||"—"));
+  lines.push("Telefono: "+(o.telefono||"—"));
+  if(o.email) lines.push("Email: "+o.email);
+  lines.push("");
+  lines.push("🛒 *Prodotti ordinati*");
+  if(!cart.length) lines.push("— carrello vuoto —");
+  cart.forEach(function(i,idx){ lines.push((idx+1)+". "+i.nome+" x"+i.qty+" — "+fmt(i.prezzo)+" cad. = "+fmt(i.prezzo*i.qty)); });
+  lines.push("");
+  lines.push("💰 *Totale: "+fmt(o.tot)+"*");
+  lines.push("Articoli totali: "+o.qty);
+  lines.push("");
+  lines.push("🚚 *Consegna:* "+o.consegna);
+  if(o.consegna==="Consegna a domicilio"){ lines.push("Indirizzo: "+(o.indirizzo||"—")); lines.push("Città: "+(o.citta||"—")+(o.cap?" — CAP "+o.cap:"")); }
+  lines.push("💳 *Pagamento:* "+o.pagamento);
+  if(o.note){ lines.push(""); lines.push("📝 *Note:* "+o.note); }
+  lines.push("");
+  lines.push("Grazie! Attendo conferma, disponibilità e tempi di consegna/ritiro.");
+  return lines.join("\n");
+}
+function updatePreview(){ var el=document.getElementById("order-preview"); if(!el) return; if(!cart.length){ el.textContent="Aggiungi prodotti al carrello e compila nome e telefono: qui vedrai in anteprima il messaggio completo che verrà inviato."; return; } el.textContent=buildWhatsAppMessage(); }
+function orderWhatsApp(){
+  var msgEl=document.getElementById("cart-msg"); msgEl.textContent="";
+  if(!cart.length){ msgEl.textContent="Il carrello è vuoto: aggiungi almeno un prodotto."; toast("Il carrello è vuoto."); return; }
+  if(!val("co-nome") || !val("co-telefono")){ msgEl.textContent="Inserisci nome e telefono: servono nel resoconto per farti ricontattare dal negozio."; toast("Inserisci nome e telefono per inviare l'ordine."); return; }
+  if(val("co-consegna")==="Consegna a domicilio" && !val("co-indirizzo")){ msgEl.textContent="Per la consegna a domicilio inserisci l'indirizzo."; return; }
+  if(!WHATSAPP_NUMBER){ msgEl.textContent="Numero WhatsApp del negozio non ancora impostato. L'Admin deve compilare WHATSAPP_NUMBER in fondo a questa pagina (vedi guida passo passo). L'anteprima qui sopra mostra già il resoconto completo."; toast("Anteprima pronta — numero WhatsApp da impostare per l'invio vero."); updatePreview(); return; }
+  var msg=encodeURIComponent(buildWhatsAppMessage());
+  window.open("https://wa.me/"+WHATSAPP_NUMBER.replace(/\D/g,"")+"?text="+msg,"_blank");
+}
+function contactWhatsApp(){
+  if(!WHATSAPP_NUMBER){ toast("Numero WhatsApp non ancora impostato: vedi WHATSAPP_NUMBER nel codice."); return; }
+  var msg=encodeURIComponent("Buongiorno Dream & Life, vorrei informazioni su un prodotto del catalogo.");
+  window.open("https://wa.me/"+WHATSAPP_NUMBER.replace(/\D/g,"")+"?text="+msg,"_blank");
+}
+["co-nome","co-telefono","co-email","co-indirizzo","co-citta","co-cap","co-note"].forEach(function(id){ document.addEventListener("input",function(e){ if(e.target && e.target.id===id) updatePreview(); }); });
+</script>
+<script>
+/* ===== ADMIN ===== */
+function showView(v){
+  document.getElementById("view-shop").classList.toggle("hidden",v!=="shop");
+  document.getElementById("view-admin").classList.toggle("hidden",v!=="admin");
+  if(v==="admin"){ refreshAdmin(); window.scrollTo({top:0,behavior:"smooth"}); }
+}
+async function doLogin(){
+  var email=document.getElementById("login-email").value.trim();
+  var pass=document.getElementById("login-pass").value;
+  var msg=document.getElementById("login-msg"); msg.textContent="";
+  if(supabaseClient){
+    var res=await supabaseClient.auth.signInWithPassword({email:email,password:pass});
+    if(res.error){ msg.textContent="Accesso non riuscito: controlla email e password."; return; }
+    isAdmin=true; sessionStorage.setItem("dreamlife_admin","1"); refreshAdmin(); toast("Benvenuto, Admin."); return;
+  }
+  if(email===DEMO_EMAIL && pass===DEMO_PASSWORD){ isAdmin=true; sessionStorage.setItem("dreamlife_admin","1"); refreshAdmin(); toast("Benvenuto, Admin (demo)."); }
+  else msg.textContent="Credenziali demo non corrette: usa quelle indicate sopra.";
+}
+function doLogout(){ isAdmin=false; sessionStorage.removeItem("dreamlife_admin"); if(supabaseClient) supabaseClient.auth.signOut(); refreshAdmin(); }
+function refreshAdmin(){
+  var loginEl=document.getElementById("admin-login"); if(!loginEl) return;
+  loginEl.classList.toggle("hidden",isAdmin);
+  document.getElementById("admin-panel").classList.toggle("hidden",!isAdmin);
+  if(!isAdmin) return;
+  document.getElementById("st-tot").textContent=products.length;
+  document.getElementById("st-att").textContent=products.filter(function(p){return p.attivo!==false;}).length;
+  document.getElementById("st-val").textContent=fmt(products.reduce(function(s,p){return s+Number(p.prezzo||0);},0));
+  document.getElementById("admin-rows").innerHTML=products.map(function(p){
+    return "<tr><td><strong>"+esc(p.nome)+"</strong><br><span style='color:var(--muted)'>"+esc(p.descrizione||"")+"</span></td><td>"+esc(p.categoria)+"</td><td>"+fmt(p.prezzo)+"</td><td>"+(p.attivo!==false?"Sì":"No")+"</td><td><button class='btn-light' type='button' onclick='editProduct("+Number(p.id)+")'>Modifica</button> <button class='btn-danger' type='button' onclick='deleteProduct("+Number(p.id)+")'>Elimina</button></td></tr>";
+  }).join("") || "<tr><td colspan='5'>Nessun prodotto.</td></tr>";
+}
+function previewFoto(){ var u=document.getElementById("f-foto").value.trim(); var im=document.getElementById("f-preview"); if(u){ im.src=u; im.style.display="block"; } else im.style.display="none"; }
+function clearForm(){ ["f-id","f-nome","f-prezzo","f-foto","f-descrizione"].forEach(function(id){document.getElementById(id).value="";}); document.getElementById("f-attivo").checked=true; document.getElementById("form-title").textContent="Aggiungi un prodotto"; previewFoto(); }
+function editProduct(id){ var p=products.find(function(x){return Number(x.id)===Number(id);}); if(!p) return; document.getElementById("f-id").value=p.id; document.getElementById("f-nome").value=p.nome; document.getElementById("f-categoria").value=p.categoria; document.getElementById("f-prezzo").value=p.prezzo; document.getElementById("f-foto").value=p.foto||""; document.getElementById("f-descrizione").value=p.descrizione||""; document.getElementById("f-attivo").checked=p.attivo!==false; document.getElementById("form-title").textContent="Modifica: "+p.nome; previewFoto(); window.scrollTo({top:0,behavior:"smooth"}); }
+async function saveProduct(){
+  var nome=document.getElementById("f-nome").value.trim();
+  var prezzo=parseFloat(document.getElementById("f-prezzo").value);
+  var msg=document.getElementById("form-msg");
+  if(!nome || isNaN(prezzo) || prezzo<0){ msg.style.color="var(--bad)"; msg.textContent="Inserisci almeno nome e un prezzo valido."; return; }
+  var data={nome:nome,categoria:document.getElementById("f-categoria").value,prezzo:prezzo,foto:document.getElementById("f-foto").value.trim(),descrizione:document.getElementById("f-descrizione").value.trim(),attivo:document.getElementById("f-attivo").checked};
+  var id=document.getElementById("f-id").value;
+  if(supabaseClient && isAdmin){
+    var res = id ? await supabaseClient.from("products").update(data).eq("id",id) : await supabaseClient.from("products").insert([data]);
+    if(res.error){ msg.style.color="var(--bad)"; msg.textContent="Errore Supabase: "+res.error.message; return; }
+    await reloadFromSupabase();
+  } else {
+    if(id){ var i=products.findIndex(function(x){return Number(x.id)===Number(id);}); if(i>-1) products[i]=Object.assign({},products[i],data); }
+    else { data.id=Date.now(); products.push(data); }
+    saveProducts();
+  }
+  msg.style.color="var(--ok)"; msg.textContent="Prodotto salvato. È già visibile in vetrina."; clearForm(); refreshAdmin(); renderShop();
+}
+async function deleteProduct(id){
+  if(!confirm("Eliminare questo prodotto dal catalogo?")) return;
+  if(supabaseClient && isAdmin){ var res=await supabaseClient.from("products").delete().eq("id",id); if(res.error){ toast("Errore: "+res.error.message); return; } await reloadFromSupabase(); }
+  else { products=products.filter(function(p){return Number(p.id)!==Number(id);}); saveProducts(); }
+  refreshAdmin(); renderShop(); toast("Prodotto eliminato.");
+}
+async function reloadFromSupabase(){ try{ var res=await supabaseClient.from("products").select("*").order("created_at",{ascending:true}); if(!res.error && res.data){ products=res.data; saveProducts(); } }catch(e){} }
+function exportJSON(){ var blob=new Blob([JSON.stringify(products,null,2)],{type:"application/json"}); var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="dream-life-prodotti.json"; a.click(); URL.revokeObjectURL(a.href); }
+function resetDemo(){ if(!confirm("Ripristinare i 3 prodotti di esempio? Le modifiche demo verranno perse.")) return; products=DEFAULT_PRODUCTS.slice(); saveProducts(); refreshAdmin(); renderShop(); toast("Catalogo ripristinato."); }
+(async function init(){
+  if(supabaseClient){ await reloadFromSupabase(); }
+  renderShop(); renderCart(); refreshAdmin(); toggleAddress();
+  if(location.hash==="#admin") showView("admin");
+})();
+</script>
+</body></html>
