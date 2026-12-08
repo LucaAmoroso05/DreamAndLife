@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Dream And Life — Oggettistica per la casa | Area Admin</title>
-<meta name="description" content="Dream And Life: oggettistica per la casa, cucina e idee regalo. Catalogo gestibile dall'Area Admin, ordine completo via WhatsApp. Ottimizzato per PC, iPad e mobile.">
+<title>Dream And Life — Oggettistica per la casa</title>
+<meta name="description" content="Dream And Life: oggettistica per la casa, cucina e idee regalo. Ordina dal catalogo e invia il resoconto completo su WhatsApp.">
 <style>
 :root{--bg:#0b0906;--bg2:#12100b;--card:#171410;--card2:#1e1a14;--ink:#f3e9d2;--ink-soft:#e8dcc0;--muted:#b3a284;--gold:#c9a24b;--gold2:#e9cd7e;--gold-dark:#8a6d2b;--line:#332a1a;--line-gold:rgba(201,162,75,.45);--ok:#7bc47f;--bad:#e88a7f;--wa:#25D366;--wa-dark:#128C7E;--radius:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(1200px 600px at 50% -10%,#241c0e 0%,var(--bg) 55%);color:var(--ink);-webkit-text-size-adjust:100%}
@@ -14,7 +14,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(8,6,3,.96);border-bottom
 .bar{max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .logo{font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);white-space:nowrap}.logo span{color:var(--gold);font-style:italic;text-transform:none;letter-spacing:.02em;font-size:.82em;margin:0 .12em}
 nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-nav a,nav button{color:var(--ink-soft);text-decoration:none;background:none;border:1px solid transparent;padding:10px 14px;border-radius:999px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;letter-spacing:.03em}
+nav a,nav button{color:var(--ink-soft);text-decoration:none;background:none;border:1px solid transparent;padding:10px 14px;border-radius:999px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
 nav a:hover,nav button:hover{border-color:var(--line-gold);background:#1c1811;color:var(--gold2)}
 .btn{background:var(--gold);color:#0b0906;border:0;padding:12px 20px;border-radius:999px;font-weight:700;letter-spacing:.03em}
 .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0b0906;border:1px solid #a8843a;padding:12px 20px;border-radius:999px;font-weight:700;letter-spacing:.03em;box-shadow:0 4px 18px rgba(201,162,75,.25)}
@@ -55,6 +55,13 @@ table{width:100%;border-collapse:collapse;font-size:15px;color:var(--ink-soft)}t
 .stat{background:#0f0d09;border:1px solid var(--line-gold);border-radius:12px;padding:14px;color:var(--muted)}.stat b{font-size:26px;display:block;color:var(--gold2)}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0b0906;padding:12px 18px;border-radius:999px;z-index:90;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:92vw;text-align:center;font-weight:700}
 footer{max-width:1200px;margin:0 auto;padding:32px 20px 110px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);margin-top:10px}footer strong{color:var(--gold2);letter-spacing:.08em;text-transform:uppercase}
+.foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.foot-grid h3{margin:0 0 10px;color:var(--gold2);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.foot-grid p{margin:0 0 8px}
+.foot-grid a{color:var(--ink-soft);text-decoration:none}
+.foot-grid a:hover{color:var(--gold2);text-decoration:underline}
+.foot-copy{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:700px){.foot-grid{grid-template-columns:1fr;gap:20px}}
 code{background:#241d10;color:var(--gold2);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
 .steps li{margin:8px 0;line-height:1.6;color:var(--muted)}.steps strong{color:var(--ink-soft)}
 .cart-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
@@ -65,7 +72,7 @@ code{background:#241d10;color:var(--gold2);padding:2px 6px;border-radius:6px;fon
 .order-summary{background:#0f140f;border:1px solid #2e4a32;border-radius:12px;padding:16px;line-height:1.6;white-space:pre-wrap;font-size:15px;color:#d8ecd9}
 .req{color:var(--bad)}
 #sort{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
-/* ===== CARRELLO LATERALE (drawer da destra, metà schermo su PC) ===== */
+/* ===== CARRELLO LATERALE (drawer da destra, metà schermo su desktop) ===== */
 .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s ease}
 .cart-overlay.open{opacity:1;pointer-events:auto}
 #cart-panel{position:fixed;top:0;right:0;bottom:0;height:100dvh;width:min(50vw,620px);max-width:92vw;z-index:71;margin:0;border-radius:0;border:0;border-left:1px solid var(--line-gold);background:var(--bg2);overflow-y:auto;overscroll-behavior:contain;padding:22px 22px 110px;transform:translateX(105%);transition:transform .35s ease;box-shadow:-18px 0 50px rgba(0,0,0,.5)}
@@ -76,7 +83,7 @@ code{background:#241d10;color:var(--gold2);padding:2px 6px;border-radius:6px;fon
 body.cart-open{overflow:hidden}
 @media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}.bar,main,.hero{padding-left:18px;padding-right:18px}.card img{height:200px}}
 @media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}nav{gap:6px}.hero{padding-top:34px}}
-@media(max-width:700px){.formgrid,.checkout-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero h1{font-size:34px}.bar{flex-direction:column;align-items:flex-start}nav{width:100%}nav a,nav button{flex:1;justify-content:center;text-align:center}.card img{height:220px}.filters{flex-direction:column;align-items:stretch}.filters .search,.filters select{width:100%}.wa-float span{display:none}section.panel{padding:16px}#cart-panel{width:92vw;max-width:92vw;padding:18px 16px 110px}}
+@media(max-width:700px){.formgrid,.checkout-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero h1{font-size:34px}.bar{flex-direction:column;align-items:flex-start;gap:10px}nav{width:100%;flex-wrap:wrap;gap:6px}nav a,nav button{flex:0 1 auto;justify-content:center;text-align:center;padding:10px 12px;font-size:14px;white-space:nowrap}.card img{height:220px}.filters{flex-direction:column;align-items:stretch}.filters .search,.filters select{width:100%}.wa-float span{display:none}section.panel{padding:16px}#cart-panel{width:92vw;max-width:92vw;padding:18px 16px 110px}}
 @media(max-width:380px){.grid{gap:12px}main{padding:12px}.btn-wa{font-size:16px;padding:13px 14px}}
 </style>
 </head>
@@ -84,14 +91,14 @@ body.cart-open{overflow:hidden}
 <header><div class="bar">
 <div class="logo">Dream <span>And</span> Life</div>
 <nav>
-<a href="#catalogo">Catalogo</a><a href="#info">Info</a>
+<a href="#catalogo">Catalogo</a>
 <button type="button" onclick="openCart()">🛒 Carrello (<span id="cart-count">0</span>)</button>
 <button type="button" class="btn-gold" onclick="showView('admin')">Area Admin</button>
 </nav></div></header>
 
 <div id="view-shop">
 <div class="hero">
-<span class="badge">Negozio di oggettistica per la casa • PC, iPad e Mobile</span>
+<span class="badge">Negozio di oggettistica per la casa</span>
 <h1>Cose belle per la casa,<br>scelte con cura.</h1>
 <p>Vasi, cucina e idee regalo. Ordina dal catalogo e invia il resoconto completo su WhatsApp in un click: prodotti, quantità, totale, i tuoi dati e la consegna arrivano tutti al negozio.</p>
 </div>
@@ -144,16 +151,6 @@ body.cart-open{overflow:hidden}
 <p id="cart-msg" style="color:var(--bad)"></p>
 </section>
 
-<section class="panel" id="info">
-<h2>Come funziona per chi gestisce il negozio</h2>
-<ol class="steps">
-<li>Entra in <strong>Area Admin</strong> con email e password.</li>
-<li>Aggiungi o modifica un prodotto: nome, prezzo, categoria, descrizione e foto.</li>
-<li>Salva: il prodotto compare subito nella vetrina, senza modificare il codice.</li>
-<li>Il cliente ordina e ricevi su WhatsApp il <strong>resoconto completo</strong> dell'ordine.</li>
-</ol>
-<p><button class="btn-light" type="button" onclick="contactWhatsApp()">💬 Scrivici su WhatsApp per informazioni</button></p>
-</section>
 </main></div>
 
 <div id="view-admin" class="hidden">
@@ -198,25 +195,28 @@ In produzione l'accesso vero è quello creato in Supabase → Authentication →
 <h3>Catalogo attuale</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>Prodotto</th><th>Categoria</th><th>Prezzo</th><th>Visibile</th><th>Azioni</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
 </section>
-<section class="panel">
-<h2>Metterlo online — passo passo (GitHub + Vercel + Supabase + WhatsApp)</h2>
-<ol class="steps">
-<li><strong>Supabase:</strong> vai su supabase.com, crea un account e un nuovo progetto gratuito. Aspetta che sia pronto.</li>
-<li><strong>Database:</strong> in Supabase → SQL Editor → New query: incolla tutto il file <code>supabase-setup.sql</code> (è insieme a questa pagina) e premi Run.</li>
-<li><strong>Admin:</strong> in Supabase → Authentication → Users → Add user: crea l'utente Admin con email e password vere. Sono queste le tue credenziali Admin in produzione.</li>
-<li><strong>Chiavi:</strong> in Supabase → Settings → API: copia <em>Project URL</em> e chiave <em>anon public</em> (mai la <em>service_role</em>) e incollale in fondo a questa pagina nelle variabili <code>SUPABASE_URL</code> e <code>SUPABASE_ANON_KEY</code>.</li>
-<li><strong>WhatsApp:</strong> sempre in fondo a questa pagina, imposta <code>WHATSAPP_NUMBER</code> con il numero del negozio in formato internazionale senza + e senza spazi, es. <code>393331234567</code>. Da quel momento pulsante verde, pulsante flottante e resoconto ordine puntano a quel numero.</li>
-<li><strong>GitHub:</strong> carica / sostituisci i file nella root del repository <code>sculpto3d/DreamAndLife</code> e fai commit + push.</li>
-<li><strong>Vercel:</strong> se il repo è già collegato, Vercel ripubblica da solo dopo il push. Controlla in Vercel → Deployments che l'ultimo deployment sia “Ready”, poi apri l'URL del sito.</li>
-<li><strong>Prova finale:</strong> apri il sito da PC, iPad e telefono, aggiungi un prodotto, compila nome e telefono e premi “Invia ordine completo su WhatsApp”: deve aprirsi WhatsApp con il resoconto già scritto.</li>
-</ol>
-<div class="notice"><strong>Responsive:</strong> questa versione è ottimizzata per PC (3 colonne), iPad/tablet (2 colonne, fino a 1024px) e mobile (1 colonna, pulsanti grandi e form a colonna singola). <strong>WhatsApp:</strong> il resoconto include numero ordine, data/ora, nome, telefono, email, prodotti con quantità e prezzi, totale, consegna/indirizzo, pagamento e note.</div>
-</section>
 </main></div>
 <footer>
-<strong>Dream And Life</strong> — sito vetrina responsive (PC / iPad / mobile) con catalogo dinamico, carrello, resoconto ordine completo via WhatsApp e Area Admin con ruoli Utente/Admin.<br>
-Tecnologie: HTML, CSS, JavaScript, Supabase (database + autenticazione), GitHub, Vercel.<br>
-Repository: https://github.com/sculpto3d/DreamAndLife.git
+<div class="foot-grid">
+<div>
+<h3>Dream And Life</h3>
+<p>Oggettistica per la casa, cucina e idee regalo.</p>
+<p>Via Papa Giovanni XXIII, 27<br>80046 San Giorgio a Cremano NA</p>
+</div>
+<div>
+<h3>Contatti</h3>
+<p>Telefono: <a href="tel:081270816">081 270816</a></p>
+<p>WhatsApp: <a href="https://wa.me/393923805957" target="_blank" rel="noopener">392 3805957</a></p>
+<p><a href="#" onclick="contactWhatsApp();return false;">Scrivici su WhatsApp</a></p>
+</div>
+<div>
+<h3>Seguici</h3>
+<p><a href="https://www.instagram.com/dreamandlifecreation" target="_blank" rel="noopener">Instagram</a></p>
+<p><a href="https://www.tiktok.com/@dreamandlifebymary" target="_blank" rel="noopener">TikTok</a></p>
+<p>Ritiro in negozio / Consegna a domicilio<br>Contanti / Carta / Bonifico</p>
+</div>
+</div>
+<p class="foot-copy">© 2026 Dream And Life — Tutti i diritti riservati.</p>
 </footer>
 <a class="wa-float" id="wa-float" href="#" onclick="contactWhatsApp();return false;" aria-label="Contattaci su WhatsApp">💬<span>Scrivici su WhatsApp</span></a>
 <div id="cart-overlay" class="cart-overlay" onclick="closeCart()"></div>
