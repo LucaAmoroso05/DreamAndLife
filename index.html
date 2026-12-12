@@ -101,10 +101,7 @@ body.cart-open{overflow:hidden}
 </div>
 <main id="catalogo">
 <div class="filters">
-<button class="chip active" data-filter="tutti" onclick="setFilter('tutti',this)">Tutti</button>
-<button class="chip" data-filter="casa" onclick="setFilter('casa',this)">Casa</button>
-<button class="chip" data-filter="cucina" onclick="setFilter('cucina',this)">Cucina</button>
-<button class="chip" data-filter="regali" onclick="setFilter('regali',this)">Regali</button>
+<div id="filter-chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
 <input class="search" id="search" type="text" placeholder="Cerca un prodotto…" oninput="renderShop()">
 <select id="sort" onchange="renderShop()" style="padding:11px;border:1px solid var(--line);border-radius:999px;min-height:44px">
 <option value="">Ordina: consigliati</option>
@@ -170,23 +167,33 @@ body.cart-open{overflow:hidden}
 <div class="stat"><span>Prodotti totali</span><b id="st-tot">0</b></div>
 <div class="stat"><span>Visibili in vetrina</span><b id="st-att">0</b></div>
 <div class="stat"><span>Valore catalogo</span><b id="st-val">EUR 0,00</b></div>
+<div class="stat"><span>Pezzi in magazzino</span><b id="st-qty">0</b></div>
 </div>
+<h3>Categorie</h3>
+<p style="color:var(--muted);line-height:1.55">Crea una categoria: apparirà subito nei filtri in vetrina e potrai usarla per classificare i prodotti. Per eliminare una categoria, prima sposta tutti i suoi prodotti in un'altra categoria.</p>
+<div class="formgrid">
+<div><label>Nome nuova categoria</label><input type="text" id="new-cat-nome" placeholder="Es. Camera da letto"></div>
+</div>
+<p><button class="btn-gold" type="button" onclick="addCategory()">Aggiungi categoria</button></p>
+<p id="cat-msg"></p>
+<div id="cat-list"></div>
 <h3 id="form-title">Aggiungi un prodotto</h3>
 <input type="hidden" id="f-id">
 <div class="formgrid">
 <div><label>Nome *</label><input type="text" id="f-nome" placeholder="Es. Vaso in ceramica"></div>
-<div><label>Categoria *</label><select id="f-categoria"><option value="casa">Casa</option><option value="cucina">Cucina</option><option value="regali">Regali</option></select></div>
+<div><label>Categoria *</label><select id="f-categoria"></select></div>
 <div><label>Prezzo (EUR) *</label><input type="number" id="f-prezzo" min="0" step="0.01" placeholder="19.90"></div>
-<div><label>URL foto</label><input type="url" id="f-foto" placeholder="https://…" oninput="previewFoto()"></div>
+<div><label>Quantità in magazzino (solo admin)</label><input type="number" id="f-quantita" min="0" step="1" placeholder="Es. 5"></div>
+<div><label>Foto (dalla galleria)</label><input type="file" id="f-foto-file" accept="image/*" onchange="handleFotoFile(this)"><input type="hidden" id="f-foto"><p style="color:var(--muted);font-size:13px;line-height:1.5;margin:6px 0 0">Scegli dalla galleria o scatta una foto: viene ridotta e salvata col prodotto, senza bisogno di link.</p></div>
 </div>
 <label>Descrizione</label><textarea id="f-descrizione" placeholder="Due righe sul prodotto…"></textarea>
 <label><input type="checkbox" id="f-attivo" checked style="width:auto"> Visibile in vetrina (attivo)</label>
-<p><img id="f-preview" alt="" style="max-width:220px;border-radius:12px;display:none"></p>
+<p><img id="f-preview" alt="" style="max-width:220px;border-radius:12px;display:none"><br><button class="btn-light" type="button" id="f-remove-foto" onclick="removeFoto()" style="display:none;margin-top:8px">Rimuovi foto</button></p>
 <p><button class="btn-gold" type="button" onclick="saveProduct()">Salva prodotto</button>
 <button class="btn-light" type="button" onclick="clearForm()">Annulla / Nuovo</button></p>
 <p id="form-msg"></p>
 <h3>Catalogo attuale</h3>
-<div style="overflow-x:auto"><table><thead><tr><th>Prodotto</th><th>Categoria</th><th>Prezzo</th><th>Visibile</th><th>Azioni</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Prodotto</th><th>Categoria</th><th>Prezzo</th><th>Qtà</th><th>Visibile</th><th>Azioni</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
 </section>
 </main></div>
 <footer>
@@ -237,6 +244,41 @@ var KEY="dreamlife_prodotti_v2", CARTKEY="dreamlife_carrello_v2";
 var products = loadProducts();
 var cart = loadCart();
 var currentFilter="tutti", isAdmin = sessionStorage.getItem("dreamlife_admin")==="1";
+/* ===== CATEGORIE (create dall'admin, visibili a tutti nei filtri) ===== */
+var DEFAULT_CATEGORIES=[{slug:"casa",nome:"Casa"},{slug:"cucina",nome:"Cucina"},{slug:"regali",nome:"Regali"}];
+var CATS_KEY="dreamlife_categorie_v1";
+var categories=loadCategories();
+function loadCategories(){ try{var s=localStorage.getItem(CATS_KEY); if(s){var l=JSON.parse(s); if(Array.isArray(l)&&l.length) return l;}}catch(e){} return DEFAULT_CATEGORIES.slice(); }
+function saveCategories(){ try{localStorage.setItem(CATS_KEY,JSON.stringify(categories));}catch(e){} }
+function slugify(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
+function catLabel(slug){ var c=categories.find(function(x){return x.slug===slug;}); if(c) return c.nome; return String(slug||"").charAt(0).toUpperCase()+String(slug||"").slice(1); }
+function syncCategoriesFromProducts(){ var changed=false; products.forEach(function(p){ if(p.categoria && !categories.find(function(c){return c.slug===p.categoria;})){ categories.push({slug:p.categoria,nome:catLabel(p.categoria)}); changed=true; } }); if(changed) saveCategories(); }
+function renderFilterChips(){ var box=document.getElementById("filter-chips"); if(!box) return; var html='<button class="chip'+(currentFilter==="tutti"?" active":"")+'" data-filter="tutti" onclick="setFilter(\'tutti\',this)">Tutti</button>'; categories.forEach(function(c){ html+='<button class="chip'+(currentFilter===c.slug?" active":"")+'" data-filter="'+esc(c.slug)+'" onclick="setFilter(\''+esc(c.slug)+'\',this)">'+esc(c.nome)+'</button>'; }); box.innerHTML=html; }
+function renderCategorySelect(){ var sel=document.getElementById("f-categoria"); if(!sel) return; var cur=sel.value; sel.innerHTML=categories.map(function(c){ return '<option value="'+esc(c.slug)+'">'+esc(c.nome)+'</option>'; }).join(""); if(cur && categories.find(function(c){return c.slug===cur;})) sel.value=cur; }
+function renderCategoryList(){ var box=document.getElementById("cat-list"); if(!box) return; box.innerHTML=categories.map(function(c){ var n=products.filter(function(p){return p.categoria===c.slug;}).length; return '<div class="cart-item"><span><strong>'+esc(c.nome)+'</strong> <span style="color:var(--muted)">('+n+' prodotti)</span></span><span>'+(n>0?'<span style="color:var(--muted);font-size:13px">In uso: sposta i prodotti prima di eliminarla</span>':'<button class="btn-danger" type="button" onclick="deleteCategory(\''+esc(c.slug)+'\')">Elimina</button>')+'</span></div>'; }).join("") || "<p>Nessuna categoria.</p>"; }
+async function loadCategoriesFromSupabase(){ if(!supabaseClient) return; try{ var res=await supabaseClient.from("categories").select("*").order("nome",{ascending:true}); if(!res.error && res.data && res.data.length){ categories=res.data.map(function(c){return {slug:c.slug,nome:c.nome};}); saveCategories(); syncCategoriesFromProducts(); renderFilterChips(); renderCategorySelect(); renderCategoryList(); } }catch(e){} }
+async function addCategory(){
+  var msg=document.getElementById("cat-msg"); msg.textContent="";
+  var nome=(document.getElementById("new-cat-nome").value||"").trim();
+  var slug=slugify(nome);
+  if(!nome || !slug){ msg.style.color="var(--bad)"; msg.textContent="Scrivi il nome della categoria."; return; }
+  if(categories.find(function(c){return c.slug===slug;})){ msg.style.color="var(--bad)"; msg.textContent="Questa categoria esiste già."; return; }
+  if(supabaseClient && isAdmin){
+    var res=await supabaseClient.from("categories").insert([{slug:slug,nome:nome}]);
+    if(res.error){ msg.style.color="var(--bad)"; msg.textContent="Errore Supabase: "+res.error.message+" — esegui prima aggiornamento-admin.sql in Supabase."; return; }
+  }
+  categories.push({slug:slug,nome:nome}); saveCategories();
+  document.getElementById("new-cat-nome").value="";
+  renderFilterChips(); renderCategorySelect(); renderCategoryList();
+  msg.style.color="var(--ok)"; msg.textContent="Categoria “"+nome+"” creata: ora è nei filtri e puoi usarla per i prodotti.";
+}
+async function deleteCategory(slug){
+  if(products.some(function(p){return p.categoria===slug;})){ toast("Categoria in uso: sposta prima i suoi prodotti."); return; }
+  if(!confirm("Eliminare la categoria “"+catLabel(slug)+"”?")) return;
+  if(supabaseClient && isAdmin){ var res=await supabaseClient.from("categories").delete().eq("slug",slug); if(res.error){ toast("Errore: "+res.error.message); return; } }
+  categories=categories.filter(function(c){return c.slug!==slug;}); saveCategories();
+  renderFilterChips(); renderCategorySelect(); renderCategoryList(); toast("Categoria eliminata.");
+}
 function loadProducts(){ try{var s=localStorage.getItem(KEY); if(s){var l=JSON.parse(s); if(Array.isArray(l)) return l;}}catch(e){} return DEFAULT_PRODUCTS.slice(); }
 function saveProducts(){ try{localStorage.setItem(KEY,JSON.stringify(products));}catch(e){} }
 function loadCart(){ try{var s=localStorage.getItem(CARTKEY); if(s) return JSON.parse(s)||[];}catch(e){} return []; }
@@ -259,7 +301,7 @@ function renderShop(){
   var box=document.getElementById("catalogo-prodotti");
   if(!list.length){ box.innerHTML="<p>Nessun prodotto in questa categoria. L'Admin può aggiungerne dall'Area Admin.</p>"; return; }
   box.innerHTML=list.map(function(p){
-    return '<article class="card"><img src="'+esc(p.foto||"https://picsum.photos/seed/dreamlife/600/400")+'" alt="'+esc(p.nome)+'" loading="lazy"><div class="card-body"><span class="tag">'+esc(p.categoria)+'</span><h3>'+esc(p.nome)+'</h3><p>'+esc(p.descrizione||"")+'</p><div class="price">'+fmt(p.prezzo)+'</div><button class="btn-gold" type="button" onclick="addToCart('+Number(p.id)+')">Aggiungi al carrello</button></div></article>';
+    return '<article class="card"><img src="'+esc(p.foto||"https://picsum.photos/seed/dreamlife/600/400")+'" alt="'+esc(p.nome)+'" loading="lazy"><div class="card-body"><span class="tag">'+esc(catLabel(p.categoria))+'</span><h3>'+esc(p.nome)+'</h3><p>'+esc(p.descrizione||"")+'</p><div class="price">'+fmt(p.prezzo)+'</div><button class="btn-gold" type="button" onclick="addToCart('+Number(p.id)+')">Aggiungi al carrello</button></div></article>';
   }).join("");
 }
 /* ===== CARRELLO + WHATSAPP ===== */
@@ -361,19 +403,45 @@ function refreshAdmin(){
   document.getElementById("st-tot").textContent=products.length;
   document.getElementById("st-att").textContent=products.filter(function(p){return p.attivo!==false;}).length;
   document.getElementById("st-val").textContent=fmt(products.reduce(function(s,p){return s+Number(p.prezzo||0);},0));
+  document.getElementById("st-qty").textContent=products.reduce(function(s,p){return s+(Number(p.quantita)||0);},0);
+  renderCategorySelect(); renderCategoryList();
   document.getElementById("admin-rows").innerHTML=products.map(function(p){
-    return "<tr><td><strong>"+esc(p.nome)+"</strong><br><span style='color:var(--muted)'>"+esc(p.descrizione||"")+"</span></td><td>"+esc(p.categoria)+"</td><td>"+fmt(p.prezzo)+"</td><td>"+(p.attivo!==false?"Sì":"No")+"</td><td><button class='btn-light' type='button' onclick='editProduct("+Number(p.id)+")'>Modifica</button> <button class='btn-danger' type='button' onclick='deleteProduct("+Number(p.id)+")'>Elimina</button></td></tr>";
-  }).join("") || "<tr><td colspan='5'>Nessun prodotto.</td></tr>";
+    return "<tr><td><strong>"+esc(p.nome)+"</strong><br><span style='color:var(--muted)'>"+esc(p.descrizione||"")+"</span></td><td>"+esc(catLabel(p.categoria))+"</td><td>"+fmt(p.prezzo)+"</td><td>"+(p.quantita==null||p.quantita===""?"—":Number(p.quantita))+"</td><td>"+(p.attivo!==false?"Sì":"No")+"</td><td><button class='btn-light' type='button' onclick='editProduct("+Number(p.id)+")'>Modifica</button> <button class='btn-danger' type='button' onclick='deleteProduct("+Number(p.id)+")'>Elimina</button></td></tr>";
+  }).join("") || "<tr><td colspan='6'>Nessun prodotto.</td></tr>";
 }
-function previewFoto(){ var u=document.getElementById("f-foto").value.trim(); var im=document.getElementById("f-preview"); if(u){ im.src=u; im.style.display="block"; } else im.style.display="none"; }
-function clearForm(){ ["f-id","f-nome","f-prezzo","f-foto","f-descrizione"].forEach(function(id){document.getElementById(id).value="";}); document.getElementById("f-attivo").checked=true; document.getElementById("form-title").textContent="Aggiungi un prodotto"; previewFoto(); }
-function editProduct(id){ var p=products.find(function(x){return Number(x.id)===Number(id);}); if(!p) return; document.getElementById("f-id").value=p.id; document.getElementById("f-nome").value=p.nome; document.getElementById("f-categoria").value=p.categoria; document.getElementById("f-prezzo").value=p.prezzo; document.getElementById("f-foto").value=p.foto||""; document.getElementById("f-descrizione").value=p.descrizione||""; document.getElementById("f-attivo").checked=p.attivo!==false; document.getElementById("form-title").textContent="Modifica: "+p.nome; previewFoto(); window.scrollTo({top:0,behavior:"smooth"}); }
+function previewFoto(){ var u=document.getElementById("f-foto").value.trim(); var im=document.getElementById("f-preview"); var rm=document.getElementById("f-remove-foto"); if(u){ im.src=u; im.style.display="block"; if(rm) rm.style.display="inline-block"; } else { im.style.display="none"; if(rm) rm.style.display="none"; } }
+function removeFoto(){ document.getElementById("f-foto").value=""; var fi=document.getElementById("f-foto-file"); if(fi) fi.value=""; previewFoto(); }
+function handleFotoFile(input){
+  var file=input.files && input.files[0]; if(!file) return;
+  if(!file.type || file.type.indexOf("image/")!==0){ toast("Scegli un file immagine."); input.value=""; return; }
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var max=900, w=img.width, h=img.height;
+        if(w>max || h>max){ var r=Math.min(max/w,max/h); w=Math.round(w*r); h=Math.round(h*r); }
+        var cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+        cv.getContext("2d").drawImage(img,0,0,w,h);
+        document.getElementById("f-foto").value=cv.toDataURL("image/jpeg",0.82);
+      }catch(err){ document.getElementById("f-foto").value=e.target.result; }
+      previewFoto(); toast("Foto pronta.");
+    };
+    img.onerror=function(){ document.getElementById("f-foto").value=e.target.result; previewFoto(); };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function clearForm(){ ["f-id","f-nome","f-prezzo","f-foto","f-descrizione","f-quantita"].forEach(function(id){var el=document.getElementById(id); if(el) el.value="";}); var fi=document.getElementById("f-foto-file"); if(fi) fi.value=""; document.getElementById("f-attivo").checked=true; document.getElementById("form-title").textContent="Aggiungi un prodotto"; previewFoto(); }
+function editProduct(id){ var p=products.find(function(x){return Number(x.id)===Number(id);}); if(!p) return; syncCategoriesFromProducts(); renderCategorySelect(); document.getElementById("f-id").value=p.id; document.getElementById("f-nome").value=p.nome; document.getElementById("f-categoria").value=p.categoria; document.getElementById("f-prezzo").value=p.prezzo; document.getElementById("f-foto").value=p.foto||""; document.getElementById("f-quantita").value=(p.quantita==null?"":p.quantita); document.getElementById("f-descrizione").value=p.descrizione||""; document.getElementById("f-attivo").checked=p.attivo!==false; document.getElementById("form-title").textContent="Modifica: "+p.nome; previewFoto(); window.scrollTo({top:0,behavior:"smooth"}); }
 async function saveProduct(){
   var nome=document.getElementById("f-nome").value.trim();
   var prezzo=parseFloat(document.getElementById("f-prezzo").value);
   var msg=document.getElementById("form-msg");
   if(!nome || isNaN(prezzo) || prezzo<0){ msg.style.color="var(--bad)"; msg.textContent="Inserisci almeno nome e un prezzo valido."; return; }
-  var data={nome:nome,categoria:document.getElementById("f-categoria").value,prezzo:prezzo,foto:document.getElementById("f-foto").value.trim(),descrizione:document.getElementById("f-descrizione").value.trim(),attivo:document.getElementById("f-attivo").checked};
+  var qRaw=document.getElementById("f-quantita").value.trim();
+  var quantita=qRaw===""?null:Math.max(0,parseInt(qRaw,10)||0);
+  var data={nome:nome,categoria:document.getElementById("f-categoria").value,prezzo:prezzo,quantita:quantita,foto:document.getElementById("f-foto").value.trim(),descrizione:document.getElementById("f-descrizione").value.trim(),attivo:document.getElementById("f-attivo").checked};
   var id=document.getElementById("f-id").value;
   if(supabaseClient && isAdmin){
     var res = id ? await supabaseClient.from("products").update(data).eq("id",id) : await supabaseClient.from("products").insert([data]);
@@ -392,10 +460,11 @@ async function deleteProduct(id){
   else { products=products.filter(function(p){return Number(p.id)!==Number(id);}); saveProducts(); }
   refreshAdmin(); renderShop(); toast("Prodotto eliminato.");
 }
-async function reloadFromSupabase(){ try{ var res=await supabaseClient.from("products").select("*").order("created_at",{ascending:true}); if(!res.error && res.data){ products=res.data; saveProducts(); } }catch(e){} }
+async function reloadFromSupabase(){ try{ var res=await supabaseClient.from("products").select("*").order("created_at",{ascending:true}); if(!res.error && res.data){ products=res.data; saveProducts(); } }catch(e){} await loadCategoriesFromSupabase(); syncCategoriesFromProducts(); renderFilterChips(); renderCategorySelect(); renderCategoryList(); }
 function exportJSON(){ var blob=new Blob([JSON.stringify(products,null,2)],{type:"application/json"}); var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="dream-life-prodotti.json"; a.click(); URL.revokeObjectURL(a.href); }
 function resetDemo(){ if(!confirm("Ripristinare i 3 prodotti di esempio? Le modifiche demo verranno perse.")) return; products=DEFAULT_PRODUCTS.slice(); saveProducts(); refreshAdmin(); renderShop(); toast("Catalogo ripristinato."); }
 (async function init(){
+  syncCategoriesFromProducts(); renderFilterChips(); renderCategorySelect();
   if(supabaseClient){ await reloadFromSupabase(); }
   renderShop(); renderCart(); refreshAdmin(); toggleAddress();
   if(location.hash==="#admin") showView("admin");
