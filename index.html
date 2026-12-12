@@ -76,6 +76,19 @@ code{background:#241d10;color:var(--gold2);padding:2px 6px;border-radius:6px;fon
 #cart-panel{position:fixed;top:0;right:0;bottom:0;height:100dvh;width:min(50vw,620px);max-width:92vw;z-index:71;margin:0;border-radius:0;border:0;border-left:1px solid var(--line-gold);background:var(--bg2);overflow-y:auto;overscroll-behavior:contain;padding:22px 22px 110px;transform:translateX(105%);transition:transform .35s ease;box-shadow:-18px 0 50px rgba(0,0,0,.5)}
 #cart-panel.open{transform:translateX(0)}
 #cart-panel .checkout-grid{grid-template-columns:1fr}
+/* ===== DETTAGLIO PRODOTTO: tendina che SALE DAL BASSO (non dall'alto) ===== */
+#product-modal{position:fixed;left:0;right:0;bottom:0;z-index:72;margin:0 auto;max-width:880px;width:100%;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg2);border:1px solid var(--line-gold);border-bottom:0;border-radius:20px 20px 0 0;padding:20px 20px 28px;box-shadow:0 -18px 50px rgba(0,0,0,.55);transform:translateY(105%);transition:transform .35s ease}
+#product-modal.open{transform:translateY(0)}
+#product-overlay{transition:opacity .3s ease}
+#product-overlay.open{opacity:1;pointer-events:auto}
+.pm-main{width:100%;height:340px;object-fit:cover;border-radius:14px;background:#222}
+.pm-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pm-thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent}
+.pm-thumbs img.active{border-color:var(--gold)}
+.pm-nav{display:flex;gap:8px;align-items:center;margin-top:10px}
+.pm-nav button{flex:1}
+.card{cursor:pointer}
+@media(max-width:700px){.pm-main{height:280px}#product-modal{padding:16px 16px 24px}}
 .cart-drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .cart-drawer-head h2{margin:0}
 body.cart-open{overflow:hidden}
@@ -184,7 +197,7 @@ body.cart-open{overflow:hidden}
 <div><label>Categoria *</label><select id="f-categoria"></select></div>
 <div><label>Prezzo (EUR) *</label><input type="number" id="f-prezzo" min="0" step="0.01" placeholder="19.90"></div>
 <div><label>Quantità in magazzino (solo admin)</label><input type="number" id="f-quantita" min="0" step="1" placeholder="Es. 5"></div>
-<div><label>Foto (dalla galleria)</label><input type="file" id="f-foto-file" accept="image/*" onchange="handleFotoFile(this)"><input type="hidden" id="f-foto"><p style="color:var(--muted);font-size:13px;line-height:1.5;margin:6px 0 0">Scegli dalla galleria o scatta una foto: viene ridotta e salvata col prodotto, senza bisogno di link.</p></div>
+<div><label>Foto (dalla galleria — puoi sceglierne più di una)</label><input type="file" id="f-foto-file" accept="image/*" multiple onchange="handleFotoFile(this)"><input type="hidden" id="f-foto"><p style="color:var(--muted);font-size:13px;line-height:1.5;margin:6px 0 0">Scegli dalla galleria o scatta una foto: ogni foto viene ridotta e salvata col prodotto. La prima è quella principale in vetrina, le altre si vedono nel dettaglio del prodotto.</p><div id="f-gallery-preview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div>
 </div>
 <label>Descrizione</label><textarea id="f-descrizione" placeholder="Due righe sul prodotto…"></textarea>
 <label><input type="checkbox" id="f-attivo" checked style="width:auto"> Visibile in vetrina (attivo)</label>
@@ -222,6 +235,16 @@ body.cart-open{overflow:hidden}
 <p class="foot-copy">© 2026 Dream And Life — Tutti i diritti riservati.</p>
 </footer>
 <div id="cart-overlay" class="cart-overlay" onclick="closeCart()"></div>
+<div id="product-overlay" class="cart-overlay" onclick="closeProduct()"></div>
+<div id="product-modal" role="dialog" aria-modal="true" aria-label="Dettaglio prodotto">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div><span class="tag" id="pm-tag"></span><h2 id="pm-nome" style="margin:8px 0 0"></h2></div><button class="btn-light" type="button" onclick="closeProduct()" aria-label="Chiudi dettaglio">✕ Chiudi</button></div>
+<img id="pm-img" class="pm-main" src="" alt="" style="margin-top:14px">
+<div class="pm-nav"><button class="btn-light" type="button" onclick="stepPhoto(-1)">← Foto prima</button><button class="btn-light" type="button" onclick="stepPhoto(1)">Foto dopo →</button></div>
+<div class="pm-thumbs" id="pm-thumbs"></div>
+<p id="pm-desc" style="color:var(--muted);line-height:1.6;margin:14px 0 6px"></p>
+<p style="font-size:22px;margin:6px 0"><strong id="pm-price" style="color:var(--gold2)"></strong></p>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px"><span class="qty"><button type="button" onclick="changeDetailQty(-1)" aria-label="Diminuisci">−</button><strong id="pm-qty">1</strong><button type="button" onclick="changeDetailQty(1)" aria-label="Aumenta">+</button></span><button class="btn-gold" type="button" onclick="addDetailToCart()" style="flex:1;min-width:200px">Aggiungi al carrello</button></div>
+</div>
 <div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -301,11 +324,44 @@ function renderShop(){
   var box=document.getElementById("catalogo-prodotti");
   if(!list.length){ box.innerHTML="<p>Nessun prodotto in questa categoria. L'Admin può aggiungerne dall'Area Admin.</p>"; return; }
   box.innerHTML=list.map(function(p){
-    return '<article class="card"><img src="'+esc(p.foto||"https://picsum.photos/seed/dreamlife/600/400")+'" alt="'+esc(p.nome)+'" loading="lazy"><div class="card-body"><span class="tag">'+esc(catLabel(p.categoria))+'</span><h3>'+esc(p.nome)+'</h3><p>'+esc(p.descrizione||"")+'</p><div class="price">'+fmt(p.prezzo)+'</div><button class="btn-gold" type="button" onclick="addToCart('+Number(p.id)+')">Aggiungi al carrello</button></div></article>';
+    return '<article class="card" onclick="openProduct('+Number(p.id)+')"><img src="'+esc(p.foto||"https://picsum.photos/seed/dreamlife/600/400")+'" alt="'+esc(p.nome)+'" loading="lazy"><div class="card-body"><span class="tag">'+esc(catLabel(p.categoria))+'</span><h3>'+esc(p.nome)+'</h3><p>'+esc(p.descrizione||"")+'</p><div class="price">'+fmt(p.prezzo)+'</div><button class="btn-gold" type="button" onclick="event.stopPropagation();addToCart('+Number(p.id)+')">Aggiungi al carrello</button></div></article>';
   }).join("");
 }
 /* ===== CARRELLO + WHATSAPP ===== */
 function addToCart(id){ var p=products.find(function(x){return Number(x.id)===Number(id);}); if(!p) return; var it=cart.find(function(x){return Number(x.id)===Number(id);}); if(it) it.qty++; else cart.push({id:p.id,nome:p.nome,prezzo:p.prezzo,qty:1}); saveCart(); toast("Aggiunto al carrello: "+p.nome); }
+/* ===== DETTAGLIO PRODOTTO (tendina dal basso, con galleria foto) ===== */
+function getGallery(p){ if(!p) return []; if(Array.isArray(p.galleria) && p.galleria.length) return p.galleria.filter(Boolean); if(typeof p.galleria==="string" && p.galleria){ try{ var a=JSON.parse(p.galleria); if(Array.isArray(a) && a.length) return a.filter(Boolean); }catch(e){} } if(p.foto) return [p.foto]; return []; }
+var detailId=null, detailPhoto=0, detailQty=1;
+function openProduct(id){
+  var p=products.find(function(x){return Number(x.id)===Number(id);}); if(!p) return;
+  detailId=p.id; detailPhoto=0; detailQty=1;
+  document.getElementById("pm-tag").textContent=catLabel(p.categoria);
+  document.getElementById("pm-nome").textContent=p.nome;
+  document.getElementById("pm-desc").textContent=p.descrizione||"";
+  document.getElementById("pm-price").textContent=fmt(p.prezzo);
+  document.getElementById("pm-qty").textContent="1";
+  renderDetailPhoto();
+  document.getElementById("product-modal").classList.add("open");
+  document.getElementById("product-overlay").classList.add("open");
+  document.body.classList.add("cart-open");
+}
+function renderDetailPhoto(){
+  var p=products.find(function(x){return Number(x.id)===Number(detailId);}); if(!p) return;
+  var g=getGallery(p); if(!g.length) g=["https://picsum.photos/seed/dreamlife/600/400"];
+  detailPhoto=Math.max(0,Math.min(detailPhoto,g.length-1));
+  var img=document.getElementById("pm-img"); img.src=g[detailPhoto]; img.alt=p.nome;
+  document.getElementById("pm-thumbs").innerHTML=g.map(function(src,i){ return '<img src="'+esc(src)+'" alt="Foto '+(i+1)+'" class="'+(i===detailPhoto?"active":"")+'" onclick="setDetailPhoto('+i+')">'; }).join("");
+}
+function setDetailPhoto(i){ detailPhoto=i; renderDetailPhoto(); }
+function stepPhoto(d){ var p=products.find(function(x){return Number(x.id)===Number(detailId);}); if(!p) return; var g=getGallery(p); if(!g.length) return; detailPhoto=(detailPhoto+d+g.length)%g.length; renderDetailPhoto(); }
+function changeDetailQty(d){ detailQty=Math.max(1,Math.min(99,detailQty+d)); document.getElementById("pm-qty").textContent=detailQty; }
+function addDetailToCart(){
+  var p=products.find(function(x){return Number(x.id)===Number(detailId);}); if(!p) return;
+  var it=cart.find(function(x){return Number(x.id)===Number(detailId);});
+  if(it) it.qty+=detailQty; else cart.push({id:p.id,nome:p.nome,prezzo:p.prezzo,qty:detailQty});
+  saveCart(); closeProduct(); toast("Aggiunto al carrello: "+p.nome+" x"+detailQty);
+}
+function closeProduct(){ var m=document.getElementById("product-modal"); var o=document.getElementById("product-overlay"); if(m) m.classList.remove("open"); if(o) o.classList.remove("open"); document.body.classList.remove("cart-open"); detailId=null; }
 function changeQty(id,d){ var it=cart.find(function(x){return Number(x.id)===Number(id);}); if(!it) return; it.qty+=d; if(it.qty<=0) cart=cart.filter(function(i){return Number(i.id)!==Number(id);}); saveCart(); }
 function renderCart(){
   var countEl=document.getElementById("cart-count"); if(countEl) countEl.textContent=cart.reduce(function(s,i){return s+i.qty;},0);
@@ -321,7 +377,7 @@ function clearCart(){ cart=[]; saveCart(); toast("Carrello svuotato."); }
 function openCart(){ var p=document.getElementById("cart-panel"); var o=document.getElementById("cart-overlay"); if(!p) return; p.classList.add("open"); if(o) o.classList.add("open"); document.body.classList.add("cart-open"); updatePreview(); }
 function closeCart(){ var p=document.getElementById("cart-panel"); var o=document.getElementById("cart-overlay"); if(p) p.classList.remove("open"); if(o) o.classList.remove("open"); document.body.classList.remove("cart-open"); }
 function toggleCart(){ var p=document.getElementById("cart-panel"); if(p && p.classList.contains("open")) closeCart(); else openCart(); }
-document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeCart(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeCart(); closeProduct(); } });
 function toggleAddress(){ var isDom=val("co-consegna")==="Consegna a domicilio"; document.getElementById("address-box").classList.toggle("hidden",!isDom); document.getElementById("pickup-pay").classList.toggle("hidden",isDom); updatePreview(); }
 function buildOrderData(){
   var now=new Date();
@@ -410,30 +466,41 @@ function refreshAdmin(){
   }).join("") || "<tr><td colspan='6'>Nessun prodotto.</td></tr>";
 }
 function previewFoto(){ var u=document.getElementById("f-foto").value.trim(); var im=document.getElementById("f-preview"); var rm=document.getElementById("f-remove-foto"); if(u){ im.src=u; im.style.display="block"; if(rm) rm.style.display="inline-block"; } else { im.style.display="none"; if(rm) rm.style.display="none"; } }
-function removeFoto(){ document.getElementById("f-foto").value=""; var fi=document.getElementById("f-foto-file"); if(fi) fi.value=""; previewFoto(); }
-function handleFotoFile(input){
-  var file=input.files && input.files[0]; if(!file) return;
-  if(!file.type || file.type.indexOf("image/")!==0){ toast("Scegli un file immagine."); input.value=""; return; }
-  var reader=new FileReader();
-  reader.onload=function(e){
-    var img=new Image();
-    img.onload=function(){
-      try{
-        var max=900, w=img.width, h=img.height;
-        if(w>max || h>max){ var r=Math.min(max/w,max/h); w=Math.round(w*r); h=Math.round(h*r); }
-        var cv=document.createElement("canvas"); cv.width=w; cv.height=h;
-        cv.getContext("2d").drawImage(img,0,0,w,h);
-        document.getElementById("f-foto").value=cv.toDataURL("image/jpeg",0.82);
-      }catch(err){ document.getElementById("f-foto").value=e.target.result; }
-      previewFoto(); toast("Foto pronta.");
-    };
-    img.onerror=function(){ document.getElementById("f-foto").value=e.target.result; previewFoto(); };
-    img.src=e.target.result;
-  };
-  reader.readAsDataURL(file);
+function removeFoto(){ formGallery=[]; renderFormGallery(); var fi=document.getElementById("f-foto-file"); if(fi) fi.value=""; previewFoto(); }
+var formGallery=[];
+function renderFormGallery(){
+  document.getElementById("f-foto").value=formGallery[0]||"";
+  var box=document.getElementById("f-gallery-preview"); if(!box) return;
+  box.innerHTML=formGallery.map(function(src,i){ return '<span style="position:relative;display:inline-block"><img src="'+esc(src)+'" style="width:84px;height:84px;object-fit:cover;border-radius:10px;border:2px solid '+(i===0?"var(--gold)":"var(--line)")+'"><br><span style="font-size:11px;color:var(--muted)">'+(i===0?"Principale":"Foto "+(i+1))+'</span><br><button class="btn-danger" type="button" style="min-height:32px;padding:4px 10px" onclick="removeFormPhoto('+i+')">Rimuovi</button></span>'; }).join("");
+  previewFoto();
 }
-function clearForm(){ ["f-id","f-nome","f-prezzo","f-foto","f-descrizione","f-quantita"].forEach(function(id){var el=document.getElementById(id); if(el) el.value="";}); var fi=document.getElementById("f-foto-file"); if(fi) fi.value=""; document.getElementById("f-attivo").checked=true; document.getElementById("form-title").textContent="Aggiungi un prodotto"; previewFoto(); }
-function editProduct(id){ var p=products.find(function(x){return Number(x.id)===Number(id);}); if(!p) return; syncCategoriesFromProducts(); renderCategorySelect(); document.getElementById("f-id").value=p.id; document.getElementById("f-nome").value=p.nome; document.getElementById("f-categoria").value=p.categoria; document.getElementById("f-prezzo").value=p.prezzo; document.getElementById("f-foto").value=p.foto||""; document.getElementById("f-quantita").value=(p.quantita==null?"":p.quantita); document.getElementById("f-descrizione").value=p.descrizione||""; document.getElementById("f-attivo").checked=p.attivo!==false; document.getElementById("form-title").textContent="Modifica: "+p.nome; previewFoto(); window.scrollTo({top:0,behavior:"smooth"}); }
+function removeFormPhoto(i){ formGallery.splice(i,1); renderFormGallery(); }
+function handleFotoFile(input){
+  var files=Array.prototype.slice.call(input.files||[]); if(!files.length) return;
+  var done=0;
+  files.forEach(function(file){
+    if(!file.type || file.type.indexOf("image/")!==0){ done++; if(done===files.length){ input.value=""; } return; }
+    var reader=new FileReader();
+    reader.onload=function(e){
+      var img=new Image();
+      var finish=function(url){ formGallery.push(url); done++; renderFormGallery(); if(done===files.length){ input.value=""; toast("Foto pronta."); } };
+      img.onload=function(){
+        try{
+          var max=900, w=img.width, h=img.height;
+          if(w>max || h>max){ var r=Math.min(max/w,max/h); w=Math.round(w*r); h=Math.round(h*r); }
+          var cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+          cv.getContext("2d").drawImage(img,0,0,w,h);
+          finish(cv.toDataURL("image/jpeg",0.82));
+        }catch(err){ finish(e.target.result); }
+      };
+      img.onerror=function(){ finish(e.target.result); };
+      img.src=e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function clearForm(){ ["f-id","f-nome","f-prezzo","f-foto","f-descrizione","f-quantita"].forEach(function(id){var el=document.getElementById(id); if(el) el.value="";}); var fi=document.getElementById("f-foto-file"); if(fi) fi.value=""; formGallery=[]; renderFormGallery(); document.getElementById("f-attivo").checked=true; document.getElementById("form-title").textContent="Aggiungi un prodotto"; previewFoto(); }
+function editProduct(id){ var p=products.find(function(x){return Number(x.id)===Number(id);}); if(!p) return; syncCategoriesFromProducts(); renderCategorySelect(); document.getElementById("f-id").value=p.id; document.getElementById("f-nome").value=p.nome; document.getElementById("f-categoria").value=p.categoria; document.getElementById("f-prezzo").value=p.prezzo; formGallery=getGallery(p).slice(); renderFormGallery(); document.getElementById("f-quantita").value=(p.quantita==null?"":p.quantita); document.getElementById("f-descrizione").value=p.descrizione||""; document.getElementById("f-attivo").checked=p.attivo!==false; document.getElementById("form-title").textContent="Modifica: "+p.nome; previewFoto(); window.scrollTo({top:0,behavior:"smooth"}); }
 async function saveProduct(){
   var nome=document.getElementById("f-nome").value.trim();
   var prezzo=parseFloat(document.getElementById("f-prezzo").value);
@@ -441,10 +508,15 @@ async function saveProduct(){
   if(!nome || isNaN(prezzo) || prezzo<0){ msg.style.color="var(--bad)"; msg.textContent="Inserisci almeno nome e un prezzo valido."; return; }
   var qRaw=document.getElementById("f-quantita").value.trim();
   var quantita=qRaw===""?null:Math.max(0,parseInt(qRaw,10)||0);
-  var data={nome:nome,categoria:document.getElementById("f-categoria").value,prezzo:prezzo,quantita:quantita,foto:document.getElementById("f-foto").value.trim(),descrizione:document.getElementById("f-descrizione").value.trim(),attivo:document.getElementById("f-attivo").checked};
+  var data={nome:nome,categoria:document.getElementById("f-categoria").value,prezzo:prezzo,quantita:quantita,foto:formGallery[0]||"",galleria:formGallery.slice(),descrizione:document.getElementById("f-descrizione").value.trim(),attivo:document.getElementById("f-attivo").checked};
   var id=document.getElementById("f-id").value;
   if(supabaseClient && isAdmin){
     var res = id ? await supabaseClient.from("products").update(data).eq("id",id) : await supabaseClient.from("products").insert([data]);
+    if(res.error && /galleria/i.test(res.error.message||"")){
+      var data2=Object.assign({},data); delete data2.galleria;
+      res = id ? await supabaseClient.from("products").update(data2).eq("id",id) : await supabaseClient.from("products").insert([data2]);
+      if(!res.error){ msg.style.color="var(--bad)"; msg.textContent="Prodotto salvato, ma solo la prima foto: esegui aggiornamento-admin.sql in Supabase per salvare anche le altre foto."; await reloadFromSupabase(); refreshAdmin(); renderShop(); return; }
+    }
     if(res.error){ msg.style.color="var(--bad)"; msg.textContent="Errore Supabase: "+res.error.message; return; }
     await reloadFromSupabase();
   } else {
